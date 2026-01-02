@@ -1,0 +1,413 @@
+/ LABORATORIO 4 PUNTO B
+
+/ DESCRIPCIÓN GENERAL:
+/ Se procesan múltiples casos de datos de 5 países (Bélgica, Inglaterra, Noruega, Irlanda y Francia). 
+/ Para cada caso:
+
+/ 1. Lee los 5 valores de entrada (uno por cada país)
+/ 2. Calcula el MCD (Máximo Común Divisor) de todos los valores
+/ 3. Divide cada valor por el MCD calculado
+/ 4. Suma todas las divisiones y muestra el total
+
+
+/ - MCD: Calcula el máximo común divisor usando el Algoritmo de Euclides
+/ - DIV: Realiza división entera por restas sucesivas
+/ - MOD: Calcula el módulo (resto) por restas sucesivas
+/ - ABS: Calcula el valor absoluto de un número
+
+/ SECCIÓN PRINCIPAL: INICIALIZACIÓN Y BUCLE DE PROCESAMIENTO
+/ Lee el número de casos a procesar y ejecuta el bucle principal que
+/ procesa cada caso hasta que el contador llegue a 0
+
+INPUT           / Lee el número de casos a procesar desde la entrada
+STORE N         / Almacena el número de casos en la variable N (contador)
+
+/ Etiqueta del bucle principal que procesa cada caso
+LOOP,   LOAD N          / Carga el contador de casos en el acumulador
+        SKIPCOND 800    / Si N >= 0, salta la siguiente instrucción (continúa)
+        JUMP END        / Si N < 0, salta al final del programa (termina)
+	SUBT ONE        / Decrementa el contador (N = N - 1)
+	STORE N         / Guarda el nuevo valor del contador
+	
+/ LECTURA DE VALORES DE ENTRADA DE LOS 5 PAÍSES
+/ Lee secuencialmente los valores de los 5 países desde el dispositivo
+/ de entrada y los almacena en sus respectivas variables
+
+	/ Leer todos los valores
+	INPUT           / Lee el valor de Bélgica
+	STORE belgica   / Almacena el valor en la variable belgica
+	
+	INPUT           / Lee el valor de Inglaterra
+	STORE inglaterra / Almacena el valor en la variable inglaterra
+	
+	INPUT           / Lee el valor de Noruega
+	STORE noruega   / Almacena el valor en la variable noruega
+	
+	INPUT           / Lee el valor de Irlanda
+	STORE irlanda   / Almacena el valor en la variable irlanda
+	
+	INPUT           / Lee el valor de Francia
+	STORE francia   / Almacena el valor en la variable francia
+	
+/ CÁLCULO DEL MCD DE TODOS LOS PAÍSES
+/ Calcula el MCD de los 5 valores de forma secuencial usando el algoritmo:
+/ MCD_total = MCD(MCD(MCD(MCD(Francia, Irlanda), Noruega), Inglaterra), Bélgica)
+
+/ El MCD se calcula UNA SOLA VEZ y se almacena para usarlo posteriormente
+/ en todas las divisiones, optimizando el rendimiento del programa
+
+	/ Calcular MCD de todos los países UNA SOLA VEZ
+	
+	/ Paso 1: MCD(Francia, Irlanda)
+	LOAD francia    / Carga el valor de Francia
+	STORE mcd_a     / Guarda Francia como primer operando del MCD
+	LOAD irlanda    / Carga el valor de Irlanda
+	STORE mcd_b     / Guarda Irlanda como segundo operando del MCD
+	JNS MCD         / Llama a la subrutina MCD, resultado en AC
+	STORE mcd_a     / Almacena el resultado como nuevo primer operando
+	
+	/ Paso 2: MCD(resultado_anterior, Noruega)
+	LOAD noruega    / Carga el valor de Noruega
+	STORE mcd_b     / Guarda Noruega como segundo operando
+	JNS MCD         / Calcula MCD(MCD(Francia,Irlanda), Noruega)
+	STORE mcd_a     / Almacena el resultado como nuevo primer operando
+	
+	/ Paso 3: MCD(resultado_anterior, Inglaterra)
+	LOAD inglaterra / Carga el valor de Inglaterra
+	STORE mcd_b     / Guarda Inglaterra como segundo operando
+	JNS MCD         / Calcula MCD de los primeros 4 países
+	STORE mcd_a     / Almacena el resultado como nuevo primer operando
+	
+	/ Paso 4: MCD(resultado_anterior, Bélgica) - MCD FINAL
+	LOAD belgica    / Carga el valor de Bélgica
+	STORE mcd_b     / Guarda Bélgica como segundo operando
+	JNS MCD         / Calcula el MCD FINAL de todos los 5 países
+	OUTPUT          / Muestra el MCD total en el dispositivo de salida
+	STORE mcd_total / Almacena el MCD total para usarlo en las divisiones
+	
+/ DIVISIÓN DE CADA PAÍS ENTRE EL MCD Y ACUMULACIÓN DE RESULTADOS
+/ Para cada país, divide su valor entre el MCD total, muestra el resultado
+/ individual y lo acumula en la variable 'total'
+
+	/ ---- División 1: Bélgica / MCD ----
+	/ Calcular divisiones usando el MCD almacenado
+	LOAD belgica    / Carga el valor de Bélgica
+	STORE div_a     / Guarda Bélgica como dividendo
+	LOAD mcd_total  / Carga el MCD total calculado anteriormente
+	STORE div_b     / Guarda el MCD como divisor
+	JNS DIV         / Llama a la subrutina DIV: belgica / mcd_total
+	OUTPUT          / Muestra el resultado de la división
+	STORE total     / Inicializa 'total' con el primer resultado
+	
+	/ ---- División 2: Inglaterra / MCD ----
+	LOAD inglaterra / Carga el valor de Inglaterra
+	STORE div_a     / Guarda Inglaterra como dividendo
+	LOAD mcd_total  / Carga el MCD total
+	STORE div_b     / Guarda el MCD como divisor
+	JNS DIV         / Calcula inglaterra / mcd_total
+	OUTPUT          / Muestra el resultado de la división
+	ADD total       / Suma el resultado al total acumulado
+	STORE total     / Actualiza el total
+	
+	/ ---- División 3: Noruega / MCD ----
+	LOAD noruega    / Carga el valor de Noruega
+	STORE div_a     / Guarda Noruega como dividendo
+	LOAD mcd_total  / Carga el MCD total
+	STORE div_b     / Guarda el MCD como divisor
+	JNS DIV         / Calcula noruega / mcd_total
+	OUTPUT          / Muestra el resultado de la división
+	ADD total       / Suma el resultado al total acumulado
+	STORE total     / Actualiza el total
+	
+	/ ---- División 4: Irlanda / MCD ----
+	LOAD irlanda    / Carga el valor de Irlanda
+	STORE div_a     / Guarda Irlanda como dividendo
+	LOAD mcd_total  / Carga el MCD total
+	STORE div_b     / Guarda el MCD como divisor
+	JNS DIV         / Calcula irlanda / mcd_total
+	OUTPUT          / Muestra el resultado de la división
+	ADD total       / Suma el resultado al total acumulado
+	STORE total     / Actualiza el total
+	
+	/ ---- División 5: Francia / MCD ----
+	LOAD francia    / Carga el valor de Francia
+	STORE div_a     / Guarda Francia como dividendo
+	LOAD mcd_total  / Carga el MCD total
+	STORE div_b     / Guarda el MCD como divisor
+	JNS DIV         / Calcula francia / mcd_total
+	OUTPUT          / Muestra el resultado de la división
+	ADD total       / Suma el resultado al total acumulado
+	STORE total     / Actualiza el total con la suma final
+	
+/ SECCIÓN 4: SALIDA DEL TOTAL Y CONTINUACIÓN DEL BUCLE
+
+	LOAD total      / Carga el total acumulado (suma de todas las divisiones)
+	OUTPUT          / Muestra el total final en el dispositivo de salida
+	JUMP LOOP       / Regresa al inicio del bucle para procesar el siguiente caso
+
+
+/ FIN DEL PROGRAMA
+
+END,	HALT    / Etiqueta END: Detiene la ejecución del programa
+
+/ DECLARACIÓN DE VARIABLES Y CONSTANTES
+
+ONE,	DEC 1           / Constante con valor 1 (usada para decrementar)
+N,      DEC 0           / Contador de casos a procesar
+belgica, DEC 0          / Variable para almacenar el dato de Bélgica
+inglaterra, DEC 0       / Variable para almacenar el dato de Inglaterra
+noruega, DEC 0          / Variable para almacenar el dato de Noruega
+irlanda, DEC 0          / Variable para almacenar el dato de Irlanda
+francia, DEC 0          / Variable para almacenar el dato de Francia
+total, DEC 0            / Acumulador para la suma de todas las divisiones
+mcd_total, DEC 0        / Almacena el MCD total de todos los países
+
+/ MCD (MÁXIMO COMÚN DIVISOR)
+
+/ DESCRIPCIÓN:
+/ Implementa el Algoritmo de Euclides para calcular el MCD de dos números
+
+/ ALGORITMO DE EUCLIDES:
+/ MCD(a, b):
+/   mientras b ≠ 0:
+/     temp = b
+/     b = a mod b
+/     a = temp
+/   retornar a
+
+/ ENTRADA:
+/   mcd_a: Primer número
+/   mcd_b: Segundo número
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el MCD de mcd_a y mcd_b
+
+
+/ Algoritmo de Euclides OPTIMIZADO (sin valor absoluto innecesario)
+MCD, DEC 0      / Variable que almacena la dirección de retorno
+
+	/ Convertir mcd_a a valor absoluto
+	LOAD mcd_a      / Carga el primer operando
+	STORE abs_n     / Prepara el valor para calcular su valor absoluto
+	JNS ABS         / Llama a la subrutina ABS para obtener |mcd_a|
+	STORE mcd_a     / Almacena el valor absoluto de mcd_a
+	
+	/ Convertir mcd_b a valor absoluto
+	LOAD mcd_b      / Carga el segundo operando
+	STORE abs_n     / Prepara el valor para calcular su valor absoluto
+	JNS ABS         / Llama a la subrutina ABS para obtener |mcd_b|
+	STORE mcd_b     / Almacena el valor absoluto de mcd_b
+
+/ Bucle principal del Algoritmo de Euclides
+WHILEMCD, LOAD mcd_b    / Carga mcd_b en el acumulador
+	SKIPCOND 400        / Si AC == 0, salta la siguiente instrucción
+	JUMP BODYMCD        / Si mcd_b ≠ 0, ejecuta el cuerpo del bucle
+	LOAD mcd_a          / Si mcd_b == 0, el MCD es mcd_a
+	JUMPI MCD           / Retorna de la subrutina con el MCD en AC
+
+/ Cuerpo del bucle: Intercambio y cálculo del módulo
+BODYMCD, LOAD mcd_a     / Carga mcd_a
+	STORE mod_a         / Guarda mcd_a como dividendo para el módulo
+	LOAD mcd_b          / Carga mcd_b
+	STORE mcd_a         / mcd_a = mcd_b (intercambio de valores)
+	STORE mod_b         / Guarda mcd_b como divisor para el módulo
+	JNS MOD             / Calcula mod_a % mod_b (resto de la división)
+	STORE mcd_b         / mcd_b = resultado del módulo
+	JUMP WHILEMCD       / Regresa al inicio del bucle
+
+/ Variables locales de la subrutina MCD
+mcd_a,	DEC 0   / Primer operando del MCD (se modifica en el algoritmo)
+mcd_b,	DEC 0   / Segundo operando del MCD (se modifica en el algoritmo)
+
+/ DIV (DIVISIÓN ENTERA)
+
+/ DESCRIPCIÓN:
+/ Calcula la división entera de dos números usando restas sucesivas
+
+/ ALGORITMO:
+/ DIV(a, b):
+/   cociente = 0
+/   mientras a >= b:
+/     a = a - b
+/     cociente = cociente + 1
+/   retornar cociente
+
+/ ENTRADA:
+/   div_a: Dividendo
+/   div_b: Divisor
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el cociente de div_a / div_b
+
+/ MANEJO DE SIGNOS:
+/ - Si ambos operandos tienen el mismo signo: resultado positivo
+/ - Si los operandos tienen signos diferentes: resultado negativo
+
+/ División optimizada
+
+DIV, DEC 0      / Variable que almacena la dirección de retorno
+
+	CLEAR           / Limpia el acumulador (AC = 0)
+	STORE div_c     / Inicializa el cociente en 0
+	
+	/ Calcular valor absoluto del dividendo
+	LOAD div_a      / Carga el dividendo
+	STORE abs_n     / Prepara para calcular valor absoluto
+	JNS ABS         / Calcula |div_a|
+	STORE div_a_abs / Almacena el valor absoluto del dividendo
+	
+	/ Calcular valor absoluto del divisor
+	LOAD div_b      / Carga el divisor
+	STORE abs_n     / Prepara para calcular valor absoluto
+	JNS ABS         / Calcula |div_b|
+	STORE div_b_abs / Almacena el valor absoluto del divisor
+	
+	LOAD div_a_abs  / Carga el dividendo absoluto para iniciar la división
+
+/ Bucle de división por restas sucesivas
+WHILEDIV, SUBT div_b_abs / Resta el divisor del dividendo (AC = AC - div_b_abs)
+	SKIPCOND 000        / Si AC < 0, salta la siguiente instrucción
+	JUMP BODYDIV        / Si AC >= 0, continúa restando (cuerpo del bucle)
+	JUMP ENDDIV         / Si AC < 0, la división terminó
+
+/ Cuerpo del bucle: Incrementar cociente y continuar
+BODYDIV, STORE div_a_abs / Guarda el nuevo valor del dividendo (después de restar)
+	LOAD div_c          / Carga el cociente actual
+	ADD ONE             / Incrementa el cociente en 1
+	STORE div_c         / Guarda el nuevo cociente
+	LOAD div_a_abs      / Carga el dividendo actualizado
+	JUMP WHILEDIV       / Regresa al inicio del bucle
+
+/ Ajuste del signo del cociente según los signos de los operandos
+ENDDIV,	LOAD div_a      / Carga el dividendo original (con signo)
+	SKIPCOND 800        / Si div_a >= 0, salta la siguiente instrucción
+	JUMP CHKB           / Si div_a >= 0, verifica el signo del divisor
+	CLEAR               / Si div_a < 0, limpia el acumulador
+	SUBT div_c          / Calcula -div_c (invierte el signo del cociente)
+	STORE div_c         / Guarda el cociente con signo invertido
+
+CHKB,	LOAD div_b      / Carga el divisor original (con signo)
+	SKIPCOND 800        / Si div_b >= 0, salta la siguiente instrucción
+	JUMP RETDIV         / Si div_b >= 0, retorna de la subrutina
+	CLEAR               / Si div_b < 0, limpia el acumulador
+	SUBT div_c          / Invierte el signo del cociente nuevamente
+	STORE div_c         / Guarda el cociente con el signo correcto
+
+RETDIV,	LOAD div_c      / Carga el cociente final
+	JUMPI DIV           / Retorna de la subrutina usando la dirección en DIV
+
+/ Variables locales de la subrutina DIV
+div_a,	DEC 0       / Dividendo original (con signo)
+div_b,	DEC 0       / Divisor original (con signo)
+div_c,	DEC 0       / Cociente (resultado de la división)
+div_a_abs, DEC 0    / Valor absoluto del dividendo
+div_b_abs, DEC 0    / Valor absoluto del divisor
+
+/ MOD (MÓDULO - RESTO DE LA DIVISIÓN)
+
+/ DESCRIPCIÓN:
+/ Calcula el resto de la división de dos números usando restas sucesivas
+
+/ ALGORITMO:
+/ MOD(a, b):
+/   mientras a >= b:
+/     a = a - b
+/   retornar a
+
+/ ENTRADA:
+/   mod_a: Dividendo
+/   mod_b: Divisor
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el resto de mod_a % mod_b
+
+/ MANEJO DE SIGNOS:
+/ El signo del resto sigue las reglas matemáticas estándar
+
+/ Módulo optimizado (sin recalcular valor absoluto)
+MOD, DEC 0      / Variable que almacena la dirección de retorno
+
+	/ Calcular valor absoluto del dividendo
+	LOAD mod_a      / Carga el dividendo
+	STORE abs_n     / Prepara para calcular valor absoluto
+	JNS ABS         / Calcula |mod_a|
+	STORE mod_a_abs / Almacena el valor absoluto del dividendo
+	
+	/ Calcular valor absoluto del divisor
+	LOAD mod_b      / Carga el divisor
+	STORE abs_n     / Prepara para calcular valor absoluto
+	JNS ABS         / Calcula |mod_b|
+	STORE mod_b_abs / Almacena el valor absoluto del divisor
+	
+	LOAD mod_a_abs  / Carga el dividendo absoluto para iniciar el módulo
+
+/ Bucle de módulo por restas sucesivas
+WHILEMOD, SUBT mod_b_abs / Resta el divisor del dividendo repetidamente
+	SKIPCOND 000        / Si AC < 0, salta la siguiente instrucción
+	JUMP BODYMOD        / Si AC >= 0, continúa restando
+	JUMP ENDMOD         / Si AC < 0, el módulo terminó (AC es el resto)
+
+BODYMOD, STORE mod_a_abs / Guarda el nuevo valor del dividendo
+	JUMP WHILEMOD       / Regresa al inicio del bucle
+
+/ Ajuste del signo del resto según los signos de los operandos
+ENDMOD,	LOAD mod_a_abs  / Carga el resto (valor absoluto)
+	STORE result        / Almacena el resultado temporal
+	
+	/ Verificar el signo del dividendo
+	LOAD mod_a          / Carga el dividendo original (con signo)
+	SKIPCOND 800        / Si mod_a >= 0, salta la siguiente instrucción
+	JUMP CHKBMOD        / Si mod_a >= 0, verifica el signo del divisor
+	CLEAR               / Si mod_a < 0, limpia el acumulador
+	SUBT result         / Invierte el signo del resultado
+	STORE result        / Guarda el resultado con signo invertido
+
+CHKBMOD, LOAD mod_b     / Carga el divisor original (con signo)
+	SKIPCOND 800        / Si mod_b >= 0, salta la siguiente instrucción
+	JUMP RETMOD         / Si mod_b >= 0, retorna de la subrutina
+	CLEAR               / Si mod_b < 0, limpia el acumulador
+	SUBT result         / Invierte el signo del resultado nuevamente
+	STORE result        / Guarda el resultado con el signo correcto
+
+RETMOD,	LOAD result     / Carga el resultado final del módulo
+	JUMPI MOD           / Retorna de la subrutina usando la dirección en MOD
+
+/ Variables locales de la subrutina MOD
+mod_a,	DEC 0       / Dividendo original (con signo)
+mod_b,	DEC 0       / Divisor original (con signo)
+mod_a_abs, DEC 0    / Valor absoluto del dividendo
+mod_b_abs, DEC 0    / Valor absoluto del divisor
+result, DEC 0       / Resultado del módulo (resto)
+
+/ ABS (VALOR ABSOLUTO)
+
+/ DESCRIPCIÓN:
+/ Calcula el valor absoluto de un número
+
+/ ALGORITMO:
+/ ABS(n):
+/   si n < 0:
+/     n = -n
+/   retornar n
+
+/ ENTRADA:
+/   abs_n: Número del cual calcular el valor absoluto
+
+/ SALIDA:
+/   AC (Acumulador): Contiene |abs_n| (valor absoluto de abs_n)
+
+/ Valor absoluto (sin cambios, ya es eficiente)
+ABS,	DEC 0       / Variable que almacena la dirección de retorno
+
+	LOAD abs_n      / Carga el número del cual calcular el valor absoluto
+	SKIPCOND 000    / Si AC < 0, salta la siguiente instrucción
+	JUMP ABS_END    / Si AC >= 0, el número ya es positivo, termina
+	CLEAR           / Si AC < 0, limpia el acumulador (AC = 0)
+	SUBT abs_n      / Calcula -abs_n (invierte el signo: 0 - abs_n)
+	STORE abs_n     / Almacena el valor absoluto
+
+ABS_END, LOAD abs_n / Carga el valor absoluto final
+	JUMPI ABS       / Retorna de la subrutina usando la dirección en ABS
+
+/ Variable local de la subrutina ABS
+abs_n,	DEC 0       / Número a convertir a valor absoluto

@@ -1,0 +1,48 @@
+        ORG 100
+START,  INPUT           / Leer cantidad de casos
+        STORE T
+
+CASO,   LOAD T          / Verificar si T == 0
+        SKIPCOND 400
+        JUMP LEERCASO   / Si no es cero, procesar caso
+        JUMP FIN        / Si es cero, terminar
+
+LEERCASO, INPUT
+        STORE M
+        INPUT
+        STORE N
+
+        CLEAR
+        STORE SUM
+
+LOOP,   LOAD M
+        SUBT N
+        SKIPCOND 800
+        JUMP CONTINUE
+        JUMP MOSTRAR    / si M > N, salgo del bucle
+
+CONTINUE, LOAD SUM
+        ADD M
+        STORE SUM
+        LOAD M
+        ADD ONE
+        STORE M
+        JUMP LOOP
+
+MOSTRAR, LOAD SUM       / Imprimir resultado del caso
+        OUTPUT
+
+        LOAD T          / T = T - 1
+        SUBT ONE
+        STORE T
+
+        JUMP CASO       / Siguiente caso
+
+FIN,    HALT
+
+        ORG 300
+M,      DEC 0
+N,      DEC 0
+SUM,    DEC 0
+T,      DEC 0
+ONE,    DEC 1

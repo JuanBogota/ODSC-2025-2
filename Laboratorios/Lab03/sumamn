@@ -1,0 +1,47 @@
+        ORG 100
+START,  INPUT
+        STORE T
+
+CASO,   LOAD T
+        SKIPCOND 400
+        JUMP LEERCASO
+        JUMP FIN
+
+LEERCASO, INPUT
+        STORE M
+        INPUT
+        STORE N
+
+        CLEAR
+        STORE SUM
+
+LOOP,   LOAD M
+        SUBT N
+        SKIPCOND 800
+        JUMP CONTINUE
+        JUMP MOSTRAR
+
+CONTINUE,   LOAD SUM
+            ADD M
+            STORE SUM
+            LOAD M
+            ADD ONE
+            STORE M
+            JUMP LOOP
+
+MOSTRAR,    LOAD SUM
+            OUTPUT
+
+            LOAD T
+            SUBT ONE
+            STORE T
+            JUMP CASO
+
+FIN,    HALT
+
+        ORG 300
+M,      DEC 0
+N,      DEC 0
+ONE,    DEC 1
+SUM,    DEC 0
+T,      DEC 0

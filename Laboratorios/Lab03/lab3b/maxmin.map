@@ -1,0 +1,20 @@
+ -------------------
+ Symbol   | Location
+ ---------+---------
+ A        |   132
+ B        |   133
+ C        |   134
+ CALC     |   128
+ CASE     |   102
+ CMPB2    |   116
+ CMPC2    |   122
+ CMPCHECK |   11C
+ FIN      |   131
+ MAX      |   136
+ MIN      |   135
+ ONE      |   139
+ PROCESS  |   106
+ START    |   100
+ SUM      |   137
+ T        |   138
+

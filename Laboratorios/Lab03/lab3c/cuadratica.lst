@@ -1,0 +1,200 @@
+     Assembly listing for: cuadratica.mas
+                Assembled: Fri Oct 31 20:33:35 COT 2025
+
+         |             ORG 100               
+100 5000 |  START      INPUT                 
+101 2187 |             STORE T               
+102 1187 |  CASE       LOAD T                
+103 8400 |             SKIPCOND 400          
+104 9106 |             JUMP PROCESS          
+105 9176 |             JUMP FIN              
+106 5000 |  PROCESS    INPUT                 
+107 2177 |             STORE A               
+108 5000 |             INPUT                 
+109 2178 |             STORE B               
+10A 5000 |             INPUT                 
+10B 2179 |             STORE C               
+10C 1178 |             LOAD B                
+10D 8000 |             SKIPCOND 000          
+10E 9113 |             JUMP B_POS            
+10F 1188 |             LOAD ZERO             
+110 4178 |             SUBT B                
+111 217A |             STORE TB              
+112 9115 |             JUMP B2_INIT          
+113 1178 |  B_POS      LOAD B                
+114 217A |             STORE TB              
+115 A000 |  B2_INIT    CLEAR                 
+116 217B |             STORE B2_PROD         
+117 117A |             LOAD TB               
+118 217C |             STORE B2_CNT          
+119 117C |  B2_LOOP    LOAD B2_CNT           
+11A 8400 |             SKIPCOND 400          
+11B 911D |             JUMP B2_BODY          
+11C 9124 |             JUMP B2_DONE          
+11D 117B |  B2_BODY    LOAD B2_PROD          
+11E 317A |             ADD TB                
+11F 217B |             STORE B2_PROD         
+120 117C |             LOAD B2_CNT           
+121 4189 |             SUBT ONE              
+122 217C |             STORE B2_CNT          
+123 9119 |             JUMP B2_LOOP          
+124 1177 |  B2_DONE    LOAD A                
+125 8000 |             SKIPCOND 000          
+126 912D |             JUMP A_POS            
+127 1188 |             LOAD ZERO             
+128 4177 |             SUBT A                
+129 217D |             STORE TA              
+12A 1189 |             LOAD ONE              
+12B 2181 |             STORE SIGNA           
+12C 9131 |             JUMP AC_INIT          
+12D 1177 |  A_POS      LOAD A                
+12E 217D |             STORE TA              
+12F 1188 |             LOAD ZERO             
+130 2181 |             STORE SIGNA           
+131 1179 |  AC_INIT    LOAD C                
+132 8000 |             SKIPCOND 000          
+133 913A |             JUMP C_POS            
+134 1188 |             LOAD ZERO             
+135 4179 |             SUBT C                
+136 217E |             STORE TC              
+137 1189 |             LOAD ONE              
+138 2182 |             STORE SIGNC           
+139 913E |             JUMP MUL_INIT         
+13A 1179 |  C_POS      LOAD C                
+13B 217E |             STORE TC              
+13C 1188 |             LOAD ZERO             
+13D 2182 |             STORE SIGNC           
+13E A000 |  MUL_INIT   CLEAR                 
+13F 217F |             STORE AC_PROD         
+140 117D |             LOAD TA               
+141 2180 |             STORE AC_CNT          
+142 1180 |  AC_LOOP    LOAD AC_CNT           
+143 8400 |             SKIPCOND 400          
+144 9146 |             JUMP AC_BODY          
+145 914D |             JUMP AC_DONE          
+146 117F |  AC_BODY    LOAD AC_PROD          
+147 317E |             ADD TC                
+148 217F |             STORE AC_PROD         
+149 1180 |             LOAD AC_CNT           
+14A 4189 |             SUBT ONE              
+14B 2180 |             STORE AC_CNT          
+14C 9142 |             JUMP AC_LOOP          
+14D 1181 |  AC_DONE    LOAD SIGNA            
+14E 4182 |             SUBT SIGNC            
+14F 8400 |             SKIPCOND 400          
+150 9152 |             JUMP MAKE_NEG         
+151 9156 |             JUMP MAKE_POS         
+152 1188 |  MAKE_NEG   LOAD ZERO             
+153 417F |             SUBT AC_PROD          
+154 217F |             STORE AC_PROD         
+155 9157 |             JUMP AFTER_SIGN       
+156 9157 |  MAKE_POS   JUMP AFTER_SIGN       
+157 117F |  AFTER_SIGN LOAD AC_PROD          
+158 2183 |             STORE TEMP1           
+159 1183 |             LOAD TEMP1            
+15A 3183 |             ADD TEMP1             
+15B 2184 |             STORE TEMP2           
+15C 1184 |             LOAD TEMP2            
+15D 3184 |             ADD TEMP2             
+15E 2185 |             STORE FOURAC          
+15F 117B |             LOAD B2_PROD          
+160 4185 |             SUBT FOURAC           
+161 2186 |             STORE D               
+162 1186 |             LOAD D                
+163 8000 |             SKIPCOND 000          
+164 9166 |             JUMP D_NOT_NEG        
+165 916A |             JUMP OUT0             
+166 1186 |  D_NOT_NEG  LOAD D                
+167 8400 |             SKIPCOND 400          
+168 9170 |             JUMP OUT2             
+169 916D |             JUMP OUT1             
+16A 1188 |  OUT0       LOAD ZERO             
+16B 6000 |             OUTPUT                
+16C 9172 |             JUMP AFTER_OUT        
+16D 1189 |  OUT1       LOAD ONE              
+16E 6000 |             OUTPUT                
+16F 9172 |             JUMP AFTER_OUT        
+170 118A |  OUT2       LOAD TWO              
+171 6000 |             OUTPUT                
+172 1187 |  AFTER_OUT  LOAD T                
+173 4189 |             SUBT ONE              
+174 2187 |             STORE T               
+175 9102 |             JUMP CASE             
+176 7000 |  FIN        HALT                  
+         |                                  
+         |                                  
+177 0000 |  A          DEC 0                 
+178 0000 |  B          DEC 0                 
+179 0000 |  C          DEC 0                 
+17A 0000 |  TB         DEC 0                 
+17B 0000 |  B2_PROD    DEC 0                 
+17C 0000 |  B2_CNT     DEC 0                 
+17D 0000 |  TA         DEC 0                 
+17E 0000 |  TC         DEC 0                 
+17F 0000 |  AC_PROD    DEC 0                 
+180 0000 |  AC_CNT     DEC 0                 
+181 0000 |  SIGNA      DEC 0                 
+182 0000 |  SIGNC      DEC 0                 
+183 0000 |  TEMP1      DEC 0                 
+184 0000 |  TEMP2      DEC 0                 
+185 0000 |  FOURAC     DEC 0                 
+186 0000 |  D          DEC 0                 
+187 0000 |  T          DEC 0                 
+188 0000 |  ZERO       DEC 0                 
+189 0001 |  ONE        DEC 1                 
+18A 0002 |  TWO        DEC 2                 
+
+Assembly successful.
+
+         SYMBOL TABLE
+         ------------------------------------------------------
+          Symbol     | Defined | References 
+         ------------+---------+-------------------------------
+          A          |   177   | 107, 124, 128, 12D
+          AC_BODY    |   146   | 144
+          AC_CNT     |   180   | 141, 142, 149, 14B
+          AC_DONE    |   14D   | 145
+          AC_INIT    |   131   | 12C
+          AC_LOOP    |   142   | 14C
+          AC_PROD    |   17F   | 13F, 146, 148, 153, 154, 157
+          AFTER_OUT  |   172   | 16C, 16F
+          AFTER_SIGN |   157   | 155, 156
+          A_POS      |   12D   | 126
+          B          |   178   | 109, 10C, 110, 113
+          B2_BODY    |   11D   | 11B
+          B2_CNT     |   17C   | 118, 119, 120, 122
+          B2_DONE    |   124   | 11C
+          B2_INIT    |   115   | 112
+          B2_LOOP    |   119   | 123
+          B2_PROD    |   17B   | 116, 11D, 11F, 15F
+          B_POS      |   113   | 10E
+          C          |   179   | 10B, 131, 135, 13A
+          CASE       |   102   | 175
+          C_POS      |   13A   | 133
+          D          |   186   | 161, 162, 166
+          D_NOT_NEG  |   166   | 164
+          FIN        |   176   | 105
+          FOURAC     |   185   | 15E, 160
+          MAKE_NEG   |   152   | 150
+          MAKE_POS   |   156   | 151
+          MUL_INIT   |   13E   | 139
+          ONE        |   189   | 121, 12A, 137, 14A, 16D, 173
+          OUT0       |   16A   | 165
+          OUT1       |   16D   | 169
+          OUT2       |   170   | 168
+          PROCESS    |   106   | 104
+          SIGNA      |   181   | 12B, 130, 14D
+          SIGNC      |   182   | 138, 13D, 14E
+          START      |   100   | 
+          T          |   187   | 101, 102, 172, 174
+          TA         |   17D   | 129, 12E, 140
+          TB         |   17A   | 111, 114, 117, 11E
+          TC         |   17E   | 136, 13B, 147
+          TEMP1      |   183   | 158, 159, 15A
+          TEMP2      |   184   | 15B, 15C, 15D
+          TWO        |   18A   | 170
+          ZERO       |   188   | 10F, 127, 12F, 134, 13C, 152, 
+                     |         | 16A
+         ------------------------------------------------------
+
+

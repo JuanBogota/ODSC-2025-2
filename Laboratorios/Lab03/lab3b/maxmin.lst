@@ -1,0 +1,103 @@
+     Assembly listing for: maxmin.mas
+                Assembled: Fri Oct 31 19:19:56 COT 2025
+
+         |           ORG 100             
+         |                              
+100 5000 |  START    INPUT               
+101 2138 |           STORE T             
+         |                              
+102 1138 |  CASE     LOAD T              
+103 8400 |           SKIPCOND 400        
+104 9106 |           JUMP PROCESS        
+105 9131 |           JUMP FIN            
+         |                              
+106 5000 |  PROCESS  INPUT               
+107 2132 |           STORE A             
+108 5000 |           INPUT               
+109 2133 |           STORE B             
+10A 5000 |           INPUT               
+10B 2134 |           STORE C             
+         |                              
+10C 1132 |           LOAD A              
+10D 2135 |           STORE MIN           
+10E 1132 |           LOAD A              
+10F 2136 |           STORE MAX           
+         |                              
+         |                              
+110 1133 |           LOAD B              
+111 4135 |           SUBT MIN            
+112 8000 |           SKIPCOND 000        
+113 9116 |           JUMP CMPB2          
+114 1133 |           LOAD B              
+115 2135 |           STORE MIN           
+         |                              
+116 1133 |  CMPB2    LOAD B              
+117 4136 |           SUBT MAX            
+118 8800 |           SKIPCOND 800        
+119 911C |           JUMP CMPCHECK       
+11A 1133 |           LOAD B              
+11B 2136 |           STORE MAX           
+         |                              
+         |                              
+11C 1134 |  CMPCHECK LOAD C              
+11D 4135 |           SUBT MIN            
+11E 8000 |           SKIPCOND 000        
+11F 9122 |           JUMP CMPC2          
+120 1134 |           LOAD C              
+121 2135 |           STORE MIN           
+         |                              
+122 1134 |  CMPC2    LOAD C              
+123 4136 |           SUBT MAX            
+124 8800 |           SKIPCOND 800        
+125 9128 |           JUMP CALC           
+126 1134 |           LOAD C              
+127 2136 |           STORE MAX           
+         |                              
+         |                              
+128 1136 |  CALC     LOAD MAX            
+129 3135 |           ADD MIN             
+12A 2137 |           STORE SUM           
+12B 1137 |           LOAD SUM            
+12C 6000 |           OUTPUT              
+         |                              
+12D 1138 |           LOAD T              
+12E 4139 |           SUBT ONE            
+12F 2138 |           STORE T             
+130 9102 |           JUMP CASE           
+         |                              
+131 7000 |  FIN      HALT                
+         |                              
+132 0000 |  A        DEC 0               
+133 0000 |  B        DEC 0               
+134 0000 |  C        DEC 0               
+135 0000 |  MIN      DEC 0               
+136 0000 |  MAX      DEC 0               
+137 0000 |  SUM      DEC 0               
+138 0000 |  T        DEC 0               
+139 0001 |  ONE      DEC 1               
+
+Assembly successful.
+
+         SYMBOL TABLE
+         ----------------------------------------------------
+          Symbol   | Defined | References 
+         ----------+---------+-------------------------------
+          A        |   132   | 107, 10C, 10E
+          B        |   133   | 109, 110, 114, 116, 11A
+          C        |   134   | 10B, 11C, 120, 122, 126
+          CALC     |   128   | 125
+          CASE     |   102   | 130
+          CMPB2    |   116   | 113
+          CMPC2    |   122   | 11F
+          CMPCHECK |   11C   | 119
+          FIN      |   131   | 105
+          MAX      |   136   | 10F, 117, 11B, 123, 127, 128
+          MIN      |   135   | 10D, 111, 115, 11D, 121, 129
+          ONE      |   139   | 12E
+          PROCESS  |   106   | 104
+          START    |   100   | 
+          SUM      |   137   | 12A, 12B
+          T        |   138   | 101, 102, 12D, 12F
+         ----------------------------------------------------
+
+

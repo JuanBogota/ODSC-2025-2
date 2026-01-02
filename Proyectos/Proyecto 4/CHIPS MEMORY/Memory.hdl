@@ -1,0 +1,109 @@
+CHIP Memory {
+	IN a[5], in3[12], in2[12], in1[12], in0[12], w;
+    	OUT out3[12], out2[12], out1[12], out0[12];
+
+    	PARTS:
+	
+	//Se usa el Multiplexor 4 Vías para encaminar el bit de escritura en alguno de los 4 bloques de memoria
+    	DMux4Way(in=w, sel=a[3..4], a=w0, b=w1, c=w2, d=w3);
+
+	// Bloque 0 (direcciones 0 - 7) - se usa w0
+	DMux8Way(in=w0, sel=a[0..2], a=sel00, b=sel01, c=sel02, d=sel03, e=sel04, f=sel05, g=sel06, h=sel07);
+
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel00, out3=r003, out2=r002, out1=r001, out0=r000);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel01, out3=r013, out2=r012, out1=r011, out0=r010);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel02, out3=r023, out2=r022, out1=r021, out0=r020);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel03, out3=r033, out2=r032, out1=r031, out0=r030);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel04, out3=r043, out2=r042, out1=r041, out0=r040);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel05, out3=r053, out2=r052, out1=r051, out0=r050);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel06, out3=r063, out2=r062, out1=r061, out0=r060);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel07, out3=r073, out2=r072, out1=r071, out0=r070);
+
+	// Bloque 1 (direcciones 8 - 15) - se usa w1
+	DMux8Way(in=w1, sel=a[0..2], a=sel08, b=sel09, c=sel10, d=sel11, e=sel12, f=sel13, g=sel14, h=sel15);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel08, out3=r083, out2=r082, out1=r081, out0=r080);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel09, out3=r093, out2=r092, out1=r091, out0=r090);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel10, out3=r103, out2=r102, out1=r101, out0=r100);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel11, out3=r113, out2=r112, out1=r111, out0=r110);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel12, out3=r123, out2=r122, out1=r121, out0=r120);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel13, out3=r133, out2=r132, out1=r131, out0=r130);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel14, out3=r143, out2=r142, out1=r141, out0=r140);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel15, out3=r153, out2=r152, out1=r151, out0=r150);
+
+	// Bloque 2 (direcciones 16 - 23) - se usa w2
+	DMux8Way(in=w2, sel=a[0..2], a=sel16, b=sel17, c=sel18, d=sel19, e=sel20, f=sel21, g=sel22, h=sel23);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel16, out3=r163, out2=r162, out1=r161, out0=r160);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel17, out3=r173, out2=r172, out1=r171, out0=r170);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel18, out3=r183, out2=r182, out1=r181, out0=r180);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel19, out3=r193, out2=r192, out1=r191, out0=r190);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel20, out3=r203, out2=r202, out1=r201, out0=r200);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel21, out3=r213, out2=r212, out1=r211, out0=r210);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel22, out3=r223, out2=r222, out1=r221, out0=r220);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel23, out3=r233, out2=r232, out1=r231, out0=r230);
+
+	// Bloque 3 (direcciones 24 - 31) - se usa w3
+	DMux8Way(in=w3, sel=a[0..2], a=sel24, b=sel25, c=sel26, d=sel27, e=sel28, f=sel29, g=sel30, h=sel31);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel24, out3=r243, out2=r242, out1=r241, out0=r240);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel25, out3=r253, out2=r252, out1=r251, out0=r250);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel26, out3=r263, out2=r262, out1=r261, out0=r260);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel27, out3=r273, out2=r272, out1=r271, out0=r270);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel28, out3=r283, out2=r282, out1=r281, out0=r280);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel29, out3=r293, out2=r292, out1=r291, out0=r290);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel30, out3=r303, out2=r302, out1=r301, out0=r300);
+	Register48(in3=in3, in2=in2, in1=in1, in0=in0, load=sel31, out3=r313, out2=r312, out1=r311, out0=r310);
+
+	// Multiplexores para la salida
+
+	//Selecciona el bloque correspondiente 
+    	Mux4Way12(sel=a[3..4],
+              	a3=out03, a2=out02, a1=out01, a0=out00,
+             	b3=out13, b2=out12, b1=out11, b0=out10,
+              	c3=out23, c2=out22, c1=out21, c0=out20,
+              	d3=out33, d2=out32, d1=out31, d0=out30,
+                out3=out3, out2=out2, out1=out1, out0=out0);
+
+	// Selecciona alguno de los registros dentro del bloque previamente seleccionado 
+	Mux8Way12(sel=a[0..2], 
+        	a3=r003, a2=r002, a1=r001, a0=r000,
+              	b3=r013, b2=r012, b1=r011, b0=r010,
+              	c3=r023, c2=r022, c1=r021, c0=r020,
+              	d3=r033, d2=r032, d1=r031, d0=r030,
+              	e3=r043, e2=r042, e1=r041, e0=r040,
+              	f3=r053, f2=r052, f1=r051, f0=r050,
+              	g3=r063, g2=r062, g1=r061, g0=r060,
+              	h3=r073, h2=r072, h1=r071, h0=r070,
+              	out3=out03, out2=out02, out1=out01, out0=out00);
+              
+	Mux8Way12(sel=a[0..2], 
+        	a3=r083, a2=r082, a1=r081, a0=r080,
+              	b3=r093, b2=r092, b1=r091, b0=r090,
+              	c3=r103, c2=r102, c1=r101, c0=r100,
+              	d3=r113, d2=r112, d1=r111, d0=r110,
+              	e3=r123, e2=r122, e1=r121, e0=r120,
+              	f3=r133, f2=r132, f1=r131, f0=r130,
+              	g3=r143, g2=r142, g1=r141, g0=r140,
+              	h3=r153, h2=r152, h1=r151, h0=r150,
+              	out3=out13, out2=out12, out1=out11, out0=out10);
+              
+	Mux8Way12(sel=a[0..2], 
+        	a3=r163, a2=r162, a1=r161, a0=r160,
+              	b3=r173, b2=r172, b1=r171, b0=r170,
+              	c3=r183, c2=r182, c1=r181, c0=r180,
+              	d3=r193, d2=r192, d1=r191, d0=r190,
+              	e3=r203, e2=r202, e1=r201, e0=r200,
+              	f3=r213, f2=r212, f1=r211, f0=r210,
+              	g3=r223, g2=r222, g1=r221, g0=r220,
+              	h3=r233, h2=r232, h1=r231, h0=r230,
+              	out3=out23, out2=out22, out1=out21, out0=out20);
+              
+	Mux8Way12(sel=a[0..2], 
+        	a3=r243, a2=r242, a1=r241, a0=r240,
+              	b3=r253, b2=r252, b1=r251, b0=r250,
+              	c3=r263, c2=r262, c1=r261, c0=r260,
+              	d3=r273, d2=r272, d1=r271, d0=r270,
+              	e3=r283, e2=r282, e1=r281, e0=r280,
+              	f3=r293, f2=r292, f1=r291, f0=r290,
+              	g3=r303, g2=r302, g1=r301, g0=r300,
+              	h3=r313, h2=r312, h1=r311, h0=r310,
+              	out3=out33, out2=out32, out1=out31, out0=out30);
+}

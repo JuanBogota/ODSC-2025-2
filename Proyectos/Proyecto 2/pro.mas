@@ -1,0 +1,539 @@
+/ Sistema de Ecuaciones Lineales con Cramer + Validacion Primos
+/ Formato de Salida:
+/ 1ra Linea: Solucion X
+/ 2da Linea: Solucion Y  
+/ 3ra Linea: Total de numeros primos encontrados
+/ 4ta Linea: Coprimos (1) o No Coprimos (0)
+
+ORG 100
+
+Programa,   Input           
+            Store CantSist
+            
+CicloPrinc, Load CantSist
+            Skipcond 800    
+            Jump Terminar   
+            Subt Uno
+            Store CantSist
+
+
+
+            Input
+            Store Coef_A
+            Input
+            Store Coef_B
+            Input
+            Store Coef_C      
+            Input
+            Store Coef_D
+            Input
+            Store Coef_E
+            Input
+            Store Coef_F      
+
+  
+            Load Coef_A
+            Store Operando1
+            Load Coef_E
+            Store Operando2
+            Jns Mult32Bits     
+            Load ResultHigh
+            Store Temp1_H
+            Load ResultLow
+            Store Temp1_L
+            Load SignoMult
+            Store Temp1_Sign
+
+            Load Coef_B
+            Store Operando1
+            Load Coef_D
+            Store Operando2
+            Jns Mult32Bits
+            Load ResultHigh
+            Store Temp2_H
+            Load ResultLow
+            Store Temp2_L
+            Load SignoMult
+            Store Temp2_Sign
+
+            Jns Resta32Bits
+            Load ResultHigh
+            Store DetSist_H
+            Load ResultLow
+            Store DetSist_L
+            Load SignoResult
+            Store DetSist_Sign
+
+
+            Load Coef_C
+            Store Operando1
+            Load Coef_E
+            Store Operando2
+            Jns Mult32Bits
+            Load ResultHigh
+            Store Temp1_H
+            Load ResultLow
+            Store Temp1_L
+            Load SignoMult
+            Store Temp1_Sign
+
+            Load Coef_B
+            Store Operando1
+            Load Coef_F
+            Store Operando2
+            Jns Mult32Bits
+            Load ResultHigh
+            Store Temp2_H
+            Load ResultLow
+            Store Temp2_L
+            Load SignoMult
+            Store Temp2_Sign
+
+            Jns Resta32Bits
+            Load ResultHigh
+            Store DetX_H
+            Load ResultLow
+            Store DetX_L
+            Load SignoResult
+            Store DetX_Sign
+
+
+            Load Coef_A
+            Store Operando1
+            Load Coef_F
+            Store Operando2
+            Jns Mult32Bits
+            Load ResultHigh
+            Store Temp1_H
+            Load ResultLow
+            Store Temp1_L
+            Load SignoMult
+            Store Temp1_Sign
+
+            Load Coef_C
+            Store Operando1
+            Load Coef_D
+            Store Operando2
+            Jns Mult32Bits
+            Load ResultHigh
+            Store Temp2_H
+            Load ResultLow
+            Store Temp2_L
+            Load SignoMult
+            Store Temp2_Sign
+
+            Jns Resta32Bits
+            Load ResultHigh
+            Store DetY_H
+            Load ResultLow
+            Store DetY_L
+            Load SignoResult
+            Store DetY_Sign
+
+
+            Load DetX_H
+            Store NumHi
+            Load DetX_L
+            Store NumLo
+            Load DetX_Sign
+            Store NumSign
+            Load DetSist_H
+            Store DenHi
+            Load DetSist_L
+            Store DenLo
+            Load DetSist_Sign
+            Store DenSign
+            
+            Jns Division32     
+            Output
+            
+       
+            Load Cociente   
+            Store ValorX
+            Load SignoFinal 
+            Store SignoX
+
+
+            Load DetY_H
+            Store NumHi
+            Load DetY_L
+            Store NumLo
+            Load DetY_Sign
+            Store NumSign
+            
+            Jns Division32
+            Output
+
+            Load Cociente
+            Store ValorY
+            Load SignoFinal
+            Store SignoY
+
+
+            Load Cero
+            Store ContadorP  
+
+
+            Load ValorX
+            Store NumChequear
+            Load SignoX
+            Store SignoChequear
+            Jns EsPrimo  
+            Load EsPrimoRes
+            Add ContadorP       
+            Store ContadorP
+
+
+            Load ValorY
+            Store NumChequear
+            Load SignoY
+            Store SignoChequear
+            Jns EsPrimo
+            Load EsPrimoRes
+            Add ContadorP
+            Store ContadorP
+
+            
+            Load ContadorP
+            Output
+
+
+            Load ValorX
+            Store MCD_X
+            Load ValorY
+            Store MCD_Y
+            Jns MaxComDiv     
+            
+            
+            Load MCD_X        
+            Subt Uno
+            Skipcond 400
+            Jump NoSonCopr
+            Load Uno    
+            Output
+            Jump FinCiclo
+
+NoSonCopr,  Load Cero       
+            Output          
+
+FinCiclo,   Jump CicloPrinc
+
+Terminar,   Halt
+
+
+
+EsPrimo,    HEX 0
+            Load Cero
+            Store EsPrimoRes     
+
+
+            Load SignoChequear
+            Skipcond 400    
+            JumpI EsPrimo 
+
+          
+            Load NumChequear
+            Subt Dos
+            Skipcond 000    
+            Jump IniciarChk
+            JumpI EsPrimo
+
+IniciarChk, Load Dos
+            Store Divisor    
+
+BuclePrimo, Load NumChequear
+            Subt Divisor
+            Skipcond 800    
+            Jump SiEsPrimo    
+
+    
+            Load NumChequear
+            Store Numerador
+            Load Divisor
+            Store Denominador
+            Jns RestoDiv      
+            
+            Load Residuo
+            Skipcond 400    
+            Jump SiguienteDiv   
+            JumpI EsPrimo 
+
+SiguienteDiv, Load Divisor
+            Add Uno
+            Store Divisor
+            Jump BuclePrimo
+
+SiEsPrimo,  Load Uno
+            Store EsPrimoRes
+            JumpI EsPrimo
+
+
+MaxComDiv,  HEX 0
+BucleMCD,   Load MCD_Y
+            Skipcond 400    
+            Jump CalcularMCD
+            JumpI MaxComDiv   
+
+CalcularMCD, Load MCD_X
+            Store Numerador
+            Load MCD_Y
+            Store Denominador
+            Jns RestoDiv      
+            
+            Load MCD_Y
+            Store MCD_X       
+            Load Residuo
+            Store MCD_Y       
+            Jump BucleMCD
+
+
+
+RestoDiv,   HEX 0
+            Load Numerador
+            Store Residuo
+BucleResto, Load Residuo
+            Subt Denominador
+            Skipcond 000    
+            Jump SeguirResto
+            JumpI RestoDiv    
+SeguirResto, Store Residuo     
+            Jump BucleResto
+
+
+
+Mult32Bits, HEX 0
+            Load Cero
+            Store ResultHigh
+            Store ResultLow
+            Store SignoMult    
+            Load Operando1
+            Skipcond 000    
+            Jump VerifOp2
+            Load Cero       
+            Subt Operando1
+            Store Operando1
+            Load Uno        
+            Store SignoMult
+VerifOp2,   Load Operando2
+            Skipcond 000
+            Jump EjecutarMult
+            Load Cero       
+            Subt Operando2
+            Store Operando2
+            Load SignoMult     
+            Subt Uno
+            Skipcond 400    
+            Jump AsignarS1
+            Load Cero
+            Store SignoMult
+            Jump EjecutarMult
+AsignarS1,  Load Uno
+            Store SignoMult
+EjecutarMult, Load Operando2      
+            Skipcond 800
+            Jump FinMult
+            Subt Uno
+            Store Operando2
+            Load ResultLow
+            Add Operando1
+            Store ResultLow
+            Subt BaseNum
+            Skipcond 000    
+            Jump AcarreoMult
+            Jump EjecutarMult
+AcarreoMult, Store ResultLow    
+            Load ResultHigh
+            Add Uno
+            Store ResultHigh
+            Jump EjecutarMult
+FinMult,    JumpI Mult32Bits
+
+Resta32Bits, HEX 0
+            Load Temp1_Sign
+            Subt Temp2_Sign
+            Skipcond 400    
+            Jump SignosDifer    
+            Load Temp1_H
+            Subt Temp2_H
+            Skipcond 400    
+            Jump CompHi      
+            Load Temp1_L
+            Subt Temp2_L
+            Skipcond 000    
+            Jump T1Mayor     
+            Jump T2Mayor     
+CompHi,     Skipcond 000    
+            Jump T1Mayor
+            Jump T2Mayor
+SignosDifer, Load Temp1_Sign
+            Store SignoResult
+            Load Temp1_L
+            Add Temp2_L
+            Store ResultLow
+            Subt BaseNum       
+            Skipcond 000
+            Jump SumarAcarreo
+            Load ResultLow     
+            Jump SumarHigh
+SumarAcarreo, Store ResultLow    
+            Load Temp1_H
+            Add Uno         
+            Store Temp1_H
+SumarHigh,  Load Temp1_H
+            Add Temp2_H
+            Store ResultHigh
+            JumpI Resta32Bits
+T1Mayor,    Load Temp1_Sign
+            Store SignoResult
+            Load Temp1_L
+            Subt Temp2_L
+            Skipcond 000    
+            Jump SinPrestamo
+            Add BaseNum        
+            Store ResultLow
+            Load Temp1_H
+            Subt Uno        
+            Store Temp1_H
+            Jump RestarHigh
+SinPrestamo, Store ResultLow
+RestarHigh, Load Temp1_H
+            Subt Temp2_H
+            Store ResultHigh
+            JumpI Resta32Bits
+T2Mayor,    Load Temp1_Sign     
+            Skipcond 400    
+            Jump HacerPosit    
+            Load Uno        
+            Store SignoResult
+            Jump RestaInversa
+HacerPosit, Load Cero
+            Store SignoResult
+RestaInversa, Load Temp2_L
+            Subt Temp1_L
+            Skipcond 000
+            Jump SinPrest2
+            Add BaseNum
+            Store ResultLow
+            Load Temp2_H
+            Subt Uno
+            Store Temp2_H
+            Jump RestarH2
+SinPrest2,  Store ResultLow
+RestarH2,   Load Temp2_H
+            Subt Temp1_H
+            Store ResultHigh
+            JumpI Resta32Bits
+
+Division32, HEX 0
+            Load Cero
+            Store Cociente
+            Load NumSign
+            Subt DenSign
+            Skipcond 400    
+            Jump ResNegativo
+            Load Cero
+            Store SignoFinal
+            Jump CicloDiv
+ResNegativo, Load Uno
+            Store SignoFinal
+CicloDiv,   Load NumHi
+            Subt DenHi
+            Skipcond 000    
+            Jump VerifLo
+            Jump FinDiv     
+VerifLo,    Skipcond 800    
+            Jump HighIgual    
+            Jump RestarDiv      
+HighIgual,  Load NumLo
+            Subt DenLo
+            Skipcond 000    
+            Jump RestarDiv
+            Jump FinDiv
+RestarDiv,  Load NumLo
+            Subt DenLo
+            Skipcond 000
+            Jump SinPrestamoDiv
+            Add BaseNum        
+            Store NumLo
+            Load NumHi
+            Subt Uno
+            Store NumHi
+            Jump RestarHighDiv
+SinPrestamoDiv, Store NumLo
+RestarHighDiv, Load NumHi
+            Subt DenHi
+            Store NumHi
+            Load Cociente
+            Add Uno
+            Store Cociente
+            Jump CicloDiv
+FinDiv,     Load SignoFinal
+            Skipcond 800    
+            Jump RetornarPos
+            Load Cero
+            Subt Cociente   
+            JumpI Division32
+RetornarPos, Load Cociente
+            JumpI Division32
+
+
+CantSist,   DEC 0
+Uno,        DEC 1
+Dos,        DEC 2
+Cero,       DEC 0
+BaseNum,    DEC 10000  
+
+
+Coef_A, DEC 0
+Coef_B, DEC 0
+Coef_C, DEC 0
+Coef_D, DEC 0
+Coef_E, DEC 0
+Coef_F, DEC 0
+
+
+ValorX,     DEC 0  
+SignoX,     DEC 0  
+ValorY,     DEC 0
+SignoY,     DEC 0
+ContadorP,  DEC 0  
+NumChequear, DEC 0  
+SignoChequear, DEC 0  
+EsPrimoRes, DEC 0  
+Divisor,    DEC 0  
+Numerador,  DEC 0  
+Denominador, DEC 0  
+Residuo,    DEC 0  
+MCD_X,      DEC 0  
+MCD_Y,      DEC 0  
+
+
+Temp1_H, DEC 0
+Temp1_L, DEC 0
+Temp1_Sign, DEC 0
+Temp2_H, DEC 0
+Temp2_L, DEC 0
+Temp2_Sign, DEC 0
+DetSist_H, DEC 0
+DetSist_L, DEC 0
+DetSist_Sign, DEC 0
+DetX_H,   DEC 0
+DetX_L,   DEC 0
+DetX_Sign, DEC 0
+DetY_H,   DEC 0
+DetY_L,   DEC 0
+DetY_Sign, DEC 0
+Operando1, DEC 0
+Operando2, DEC 0
+SignoMult, DEC 0
+ResultHigh, DEC 0
+ResultLow, DEC 0
+SignoResult, DEC 0
+NumHi, DEC 0
+NumLo, DEC 0
+NumSign, DEC 0
+DenHi, DEC 0
+DenLo, DEC 0
+DenSign, DEC 0
+Cociente, DEC 0
+SignoFinal, DEC 0

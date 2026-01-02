@@ -1,0 +1,16 @@
+ -------------------
+ Symbol   | Location
+ ---------+---------
+ C        |   123
+ CASO     |   102
+ CONTINUE |   111
+ FIN      |   118
+ FINALICE |   120
+ LEERCASO |   106
+ LOOP     |   10C
+ M        |   121
+ N        |   122
+ ONE      |   125
+ START    |   100
+ SUM      |   124
+

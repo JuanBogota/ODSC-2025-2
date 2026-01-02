@@ -1,0 +1,73 @@
+     Assembly listing for: sumamn.mas
+                Assembled: Fri Oct 31 18:16:52 COT 2025
+
+         |           ORG 100             
+100 5000 |  START    INPUT               
+101 2123 |           STORE C             
+         |                              
+102 1123 |  CASO     LOAD C              
+103 8400 |           SKIPCOND 400        
+104 9106 |           JUMP LEERCASO       
+105 9120 |           JUMP FINALICE       
+         |                              
+106 5000 |  LEERCASO INPUT               
+107 2121 |           STORE M             
+108 5000 |           INPUT               
+109 2122 |           STORE N             
+         |                              
+10A A000 |           CLEAR               
+10B 2124 |           STORE SUM           
+10C 1121 |  LOOP     LOAD M              
+10D 4122 |           SUBT N              
+10E 8800 |           SKIPCOND 800        
+10F 9111 |           JUMP CONTINUE       
+110 9118 |           JUMP FIN            
+         |                              
+111 1124 |  CONTINUE LOAD SUM            
+112 3121 |           ADD M               
+113 2124 |           STORE SUM           
+114 1121 |           LOAD M              
+115 3125 |           ADD ONE             
+116 2121 |           STORE M             
+117 910C |           JUMP LOOP           
+         |                              
+118 1124 |  FIN      LOAD SUM            
+119 6000 |           OUTPUT              
+         |                              
+11A 1123 |           LOAD C              
+11B 4125 |           SUBT ONE            
+11C 2123 |           STORE C             
+11D 8400 |           SKIPCOND 400        
+11E 9102 |           JUMP CASO           
+11F 9120 |           JUMP FINALICE       
+         |                              		
+120 7000 |  FINALICE HALT                
+         |                              
+         |                              
+121 0000 |  M        DEC 0               
+122 0000 |  N        DEC 0               
+123 0000 |  C        DEC 0               
+124 0000 |  SUM      DEC 0               
+125 0001 |  ONE      DEC 1               
+
+Assembly successful.
+
+         SYMBOL TABLE
+         ----------------------------------------------------
+          Symbol   | Defined | References 
+         ----------+---------+-------------------------------
+          C        |   123   | 101, 102, 11A, 11C
+          CASO     |   102   | 11E
+          CONTINUE |   111   | 10F
+          FIN      |   118   | 110
+          FINALICE |   120   | 105, 11F
+          LEERCASO |   106   | 104
+          LOOP     |   10C   | 117
+          M        |   121   | 107, 10C, 112, 114, 116
+          N        |   122   | 109, 10D
+          ONE      |   125   | 115, 11B
+          START    |   100   | 
+          SUM      |   124   | 10B, 111, 113, 118
+         ----------------------------------------------------
+
+

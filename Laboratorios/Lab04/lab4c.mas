@@ -1,0 +1,397 @@
+/ LABORATORIO 4 PUNTO C 
+
+/ DESCRIPCIÓN GENERAL:
+/ Este programa implementa el Algoritmo de Fracciones Egipcias de Sylvester
+/ (también conocido como algoritmo codicioso o greedy algorithm).
+
+/ ¿QUÉ SON LAS FRACCIONES EGIPCIAS?
+/ Las fracciones egipcias son representaciones de números racionales como
+/ sumas de fracciones unitarias distintas (fracciones con numerador 1).
+
+/ ALGORITMO DE SYLVESTER:
+
+/ Dada una fracción a/b (donde a < b), se descompone iterativamente:
+/ 1. Calcular d = ⌈b/a⌉ (techo de b/a, equivalente a (b÷a)+1 si hay residuo)
+/ 2. La primera fracción unitaria es 1/d
+/ 3. La nueva fracción es: (a*d - b)/(b*d)
+/ 4. Repetir hasta que el numerador sea 0
+
+/ FUNCIONAMIENTO DEL PROGRAMA:
+
+/ 1. Lee el número de casos a procesar
+/ 2. Para cada caso:
+/    a. Lee numerador y denominador de la fracción
+/    b. Simplifica la fracción inicial
+/    c. Aplica el algoritmo de Sylvester
+/    d. Muestra los denominadores de las fracciones unitarias
+/    e. Muestra 0 como marcador de fin de caso
+
+/ - MCD: Calcula el máximo común divisor (Algoritmo de Euclides)
+/ - DIV: División entera por restas sucesivas
+/ - MOD: Módulo (resto) por restas sucesivas
+/ - MUL: Multiplicación por sumas sucesivas
+
+main, DEC 0     / Variable que almacena la dirección de retorno del main
+
+	INPUT           / Lee el número de casos a procesar
+	STORE casos     / Almacena el número de casos en la variable 'casos'
+	
+/ BUCLE PRINCIPAL: PROCESA CADA CASO
+/ Este bucle se ejecuta tantas veces como casos haya, procesando cada
+/ fracción de entrada y descomponiéndola en fracciones egipcias
+
+loop_casos, LOAD casos          / Carga el contador de casos en AC
+	SKIPCOND 800                / Si casos >= 0, salta la siguiente instrucción
+	JUMP fin_programa           / Si casos < 0, termina el programa
+	SUBT one                    / Decrementa el contador (casos = casos - 1)
+	STORE casos                 / Guarda el nuevo valor del contador
+	
+/ ENTRADA DE DATOS: LECTURA DE LA FRACCIÓN
+	
+	/ Ingresar numerador y denominador
+	INPUT                       / Lee el numerador de la fracción
+	STORE numerador             / Almacena el numerador
+	INPUT                       / Lee el denominador de la fracción
+	STORE denominador           / Almacena el denominador
+	
+/ SIMPLIFICACIÓN INICIAL DE LA FRACCIÓN
+/ Antes de aplicar el algoritmo, se simplifica la fracción dividiendo
+/ tanto el numerador como el denominador por su MCD.
+	
+	/ Simplificar la fracción inicial con MCD
+	LOAD numerador              / Carga el numerador
+	STORE mcd_a                 / Prepara primer operando para calcular MCD
+	LOAD denominador            / Carga el denominador
+	STORE mcd_b                 / Prepara segundo operando para calcular MCD
+	JNS mcd                     / Llama a subrutina MCD(numerador, denominador)
+	STORE temp_mcd              / Almacena el MCD calculado
+	
+	/ Simplificar el numerador: numerador = numerador / MCD
+	LOAD numerador              / Carga el numerador
+	STORE div_a                 / Prepara dividendo
+	LOAD temp_mcd               / Carga el MCD
+	STORE div_b                 / Prepara divisor
+	JNS div                     / Calcula numerador / MCD
+	STORE numerador             / Almacena el numerador simplificado
+	
+	/ Simplificar el denominador: denominador = denominador / MCD
+	LOAD denominador            / Carga el denominador
+	STORE div_a                 / Prepara dividendo
+	LOAD temp_mcd               / Carga el MCD
+	STORE div_b                 / Prepara divisor
+	JNS div                     / Calcula denominador / MCD
+	STORE denominador           / Almacena el denominador simplificado
+	
+/ ALGORITMO DE FRACCIONES EGIPCIAS DE SYLVESTER
+/ Este es el corazón del programa. Descompone iterativamente una fracción
+/ a/b en sumas de fracciones unitarias 1/d₁ + 1/d₂ + ... + 1/dₙ
+
+/ INVARIANTE DEL BUCLE:
+/ - numerador/denominador representa la fracción que falta descomponer
+/ - Cada iteración extrae una fracción unitaria y actualiza la fracción
+	
+	/ Algoritmo de fracciones egipcias de Sylvester
+loop_egipcio, LOAD numerador    / Carga el numerador actual
+	SKIPCOND 800                / Si numerador >= 0, continúa
+	JUMP fin_caso               / Si numerador <= 0, fracción completamente descompuesta
+	
+/ CALCULAR COCIENTE Y RESIDUO DE b/a
+/ Calcula cuántas veces cabe el numerador en el denominador
+/ cociente = b ÷ a (división entera)
+/ residuo = b mod a (resto de la división)
+	
+	/ Paso 1: Calcular b/a (división entera)
+	LOAD denominador            / Carga el denominador (b)
+	STORE div_a                 / Prepara denominador como dividendo
+	LOAD numerador              / Carga el numerador (a)
+	STORE div_b                 / Prepara numerador como divisor
+	JNS div                     / Calcula cociente = b ÷ a
+	STORE cociente              / Almacena el cociente (cociente = b div a)
+	
+	/ Calcular residuo: b mod a
+	LOAD denominador            / Carga el denominador (b)
+	STORE mod_a                 / Prepara denominador como dividendo
+	LOAD numerador              / Carga el numerador (a)
+	STORE mod_b                 / Prepara numerador como divisor
+	JNS mod                     / Calcula residuo = b mod a
+	STORE residuo               / Almacena el residuo (residuo = b mod a)
+	
+/ ¿ES UNA FRACCIÓN UNITARIA EXACTA?
+/ Si el residuo es 0, significa que b/a es un número entero, por lo que
+/ la fracción a/b es exactamente 1/cociente y no requiere más iteraciones
+	
+	/ Si no hay residuo, r es fracción unitaria 1/cociente
+	LOAD residuo                / Carga el residuo para verificar
+	SKIPCOND 400                / Si residuo == 0, salta la siguiente instrucción
+	JUMP hay_residuo            / Si residuo != 0, salta a manejar el caso con residuo
+	LOAD cociente               / Si residuo == 0, carga el cociente
+	OUTPUT                      / Muestra cociente (denominador de 1/cociente)
+	JUMP fin_caso               / Fracción completamente descompuesta, termina caso
+	
+/ CASO CON RESIDUO: CALCULAR FRACCIÓN UNITARIA Y NUEVA FRACCIÓN
+/ Si hay residuo, la primera fracción unitaria es 1/(cociente+1)
+/ Esto se deriva del algoritmo codicioso: tomar la mayor fracción unitaria
+/ que no exceda a/b, que es 1/⌈b/a⌉
+	
+	/ Si hay residuo, la fracción unitaria es 1/(cociente+1)
+hay_residuo, LOAD cociente      / Carga el cociente
+	ADD one                     / Suma 1 al cociente (cociente + 1)
+	STORE denom_unitario        / Almacena d = cociente + 1
+	OUTPUT                      / Muestra d (denominador de la fracción unitaria 1/d)
+	
+/ CALCULAR LA NUEVA FRACCIÓN RESTANTE
+/ Después de extraer la fracción unitaria 1/d, queda una fracción residual:
+/ nueva_fracción = a/b - 1/d = (a*d - b)/(b*d)
+/ Esta nueva fracción será procesada en la siguiente iteración
+	
+	/ Paso 2: Calcular nueva fracción: a*d - b
+	LOAD numerador              / Carga el numerador (a)
+	STORE mul_a                 / Prepara primer factor para multiplicación
+	LOAD denom_unitario         / Carga d (denominador unitario)
+	STORE mul_b                 / Prepara segundo factor
+	JNS mul                     / Calcula a * d
+	SUBT denominador            / Resta b: (a*d - b)
+	STORE numerador             / Nuevo numerador = a*d - b
+	
+	/ Nuevo denominador: b * d
+	LOAD denominador            / Carga el denominador (b)
+	STORE mul_a                 / Prepara primer factor
+	LOAD denom_unitario         / Carga d
+	STORE mul_b                 / Prepara segundo factor
+	JNS mul                     / Calcula b * d
+	STORE denominador           / Nuevo denominador = b*d
+	
+/ SIMPLIFICACIÓN DE LA NUEVA FRACCIÓN
+/ Para evitar que los números crezcan demasiado, simplificamos la nueva
+/ fracción dividiendo ambos términos por su MCD (si MCD > 1)
+	
+	/ Simplificar la nueva fracción con MCD
+	LOAD numerador              / Carga el nuevo numerador
+	STORE mcd_a                 / Prepara primer operando para MCD
+	LOAD denominador            / Carga el nuevo denominador
+	STORE mcd_b                 / Prepara segundo operando para MCD
+	JNS mcd                     / Calcula MCD(nuevo_numerador, nuevo_denominador)
+	STORE temp_mcd              / Almacena el MCD calculado
+	
+	/ Solo simplificar si MCD > 1
+	LOAD temp_mcd               / Carga el MCD
+	SUBT one                    / Resta 1 (MCD - 1)
+	SKIPCOND 800                / Si (MCD - 1) >= 0, entonces MCD >= 1, salta
+	JUMP loop_egipcio           / Si MCD <= 1, no hay que simplificar, continúa
+	
+	/ Simplificar numerador: numerador = numerador / MCD
+	LOAD numerador              / Carga el numerador
+	STORE div_a                 / Prepara dividendo
+	LOAD temp_mcd               / Carga el MCD
+	STORE div_b                 / Prepara divisor
+	JNS div                     / Calcula numerador / MCD
+	STORE numerador             / Almacena el numerador simplificado
+	
+	/ Simplificar denominador: denominador = denominador / MCD
+	LOAD denominador            / Carga el denominador
+	STORE div_a                 / Prepara dividendo
+	LOAD temp_mcd               / Carga el MCD
+	STORE div_b                 / Prepara divisor
+	JNS div                     / Calcula denominador / MCD
+	STORE denominador           / Almacena el denominador simplificado
+	
+	JUMP loop_egipcio           / Regresa al inicio del bucle para continuar
+	
+/ MARCADOR Y CONTINUACIÓN
+	
+fin_caso, LOAD zero             / Carga 0
+	OUTPUT                      / Muestra 0 como marcador de fin de caso
+	JUMP loop_casos             / Regresa al bucle principal para el siguiente caso
+	
+	
+fin_programa, HALT              / Detiene la ejecución del programa
+
+/ DECLARACIÓN DE VARIABLES GLOBALES
+
+/ Variables globales
+numerador, DEC 0        / Numerador de la fracción actual
+denominador, DEC 0      / Denominador de la fracción actual
+denom_unitario, DEC 0   / Denominador de la fracción unitaria (d = cociente+1)
+cociente, DEC 0         / Resultado de la división b ÷ a
+residuo, DEC 0          / Resto de la división b mod a
+casos, DEC 0            / Contador de casos a procesar
+temp_mcd, DEC 0         / Variable temporal para almacenar el MCD
+one, DEC 1              / Constante con valor 1
+zero, DEC 0             / Constante con valor 0 (marcador de fin de caso)
+
+/ MCD (MÁXIMO COMÚN DIVISOR)
+/ Implementa el Algoritmo de Euclides para calcular el MCD de dos números
+
+/ ALGORITMO DE EUCLIDES:
+/ MCD(a, b):
+/   mientras b ≠ 0:
+/     temp = b
+/     b = a mod b
+/     a = temp
+/   retornar a
+
+/ ENTRADA:
+/   mcd_a: Primer número
+/   mcd_b: Segundo número
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el MCD de mcd_a y mcd_b
+
+
+/ MCD optimizado (Algoritmo de Euclides)
+mcd, DEC 0              / Variable que almacena la dirección de retorno
+
+mcd_loop, LOAD mcd_b    / Carga mcd_b en el acumulador
+	SKIPCOND 400        / Si mcd_b == 0, salta la siguiente instrucción
+	JUMP mcd_body       / Si mcd_b ≠ 0, ejecuta el cuerpo del bucle
+	LOAD mcd_a          / Si mcd_b == 0, el algoritmo terminó: MCD = mcd_a
+	JUMPI mcd           / Retorna de la subrutina con el MCD en AC
+
+mcd_body, LOAD mcd_a    / Cuerpo del bucle: carga mcd_a
+	STORE mod_a         / Prepara mcd_a como dividendo para el módulo
+	LOAD mcd_b          / Carga mcd_b
+	STORE mcd_a         / Intercambio: mcd_a = mcd_b
+	STORE mod_b         / Prepara mcd_b como divisor para el módulo
+	JNS mod             / Calcula mod_a mod mod_b (antiguo mcd_a mod mcd_b)
+	STORE mcd_b         / mcd_b = resultado del módulo
+	JUMP mcd_loop       / Regresa al inicio del bucle
+
+/ Variables locales de la subrutina MCD
+mcd_a, DEC 0            / Primer operando del MCD (se modifica en el algoritmo)
+mcd_b, DEC 0            / Segundo operando del MCD (se modifica en el algoritmo)
+
+
+/ DIV (DIVISIÓN ENTERA)
+
+/ DESCRIPCIÓN:
+/ Calcula la división entera de dos números usando restas sucesivas
+
+/ ALGORITMO:
+/ DIV(a, b):
+/   cociente = 0
+/   mientras a >= b:
+/     a = a - b
+/     cociente = cociente + 1
+/   retornar cociente
+
+/ ENTRADA:
+/   div_a: Dividendo
+/   div_b: Divisor
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el cociente de div_a ÷ div_b
+
+
+/ División optimizada
+div, DEC 0              / Variable que almacena la dirección de retorno
+
+	CLEAR               / Limpia el acumulador (AC = 0)
+	STORE div_q         / Inicializa el cociente en 0
+
+div_loop, LOAD div_a    / Carga el dividendo actual
+	SUBT div_b          / Resta el divisor (div_a - div_b)
+	SKIPCOND 000        / Si el resultado < 0, salta la siguiente instrucción
+	JUMP div_body       / Si el resultado >= 0, continúa el cuerpo del bucle
+	SKIPCOND 400        / Si el resultado == 0, salta (división exacta)
+	JUMP div_fin        / Si el resultado < 0 y ≠ 0, termina la división
+	LOAD div_q          / Si el resultado == 0 (división exacta)
+	ADD one             / Incrementa el cociente en 1
+	STORE div_q         / Guarda el cociente final
+	JUMP div_fin        / Termina la división
+
+div_body, STORE div_a   / Cuerpo del bucle: guarda el nuevo valor del dividendo
+	LOAD div_q          / Carga el cociente actual
+	ADD one             / Incrementa el cociente en 1
+	STORE div_q         / Guarda el nuevo cociente
+	JUMP div_loop       / Regresa al inicio del bucle
+
+div_fin, LOAD div_q     / Carga el cociente final
+	JUMPI div           / Retorna de la subrutina
+
+/ Variables locales de la subrutina DIV
+div_a, DEC 0            / Dividendo (se modifica durante el algoritmo)
+div_b, DEC 0            / Divisor (permanece constante)
+div_q, DEC 0            / Cociente (resultado de la división)
+
+/ MOD (MÓDULO - RESTO DE LA DIVISIÓN)
+
+/ DESCRIPCIÓN:
+/ Calcula el resto de la división de dos números usando restas sucesivas
+
+/ ALGORITMO:
+/ MOD(a, b):
+/   mientras a >= b:
+/     a = a - b
+/   retornar a
+
+/ ENTRADA:
+/   mod_a: Dividendo
+/   mod_b: Divisor
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el resto de mod_a mod mod_b
+
+/ Módulo optimizado
+mod, DEC 0              / Variable que almacena la dirección de retorno
+
+	LOAD mod_a          / Carga el dividendo
+
+mod_loop, SUBT mod_b    / Resta el divisor del dividendo repetidamente
+	SKIPCOND 000        / Si el resultado < 0, salta la siguiente instrucción
+	JUMP mod_body       / Si el resultado >= 0, continúa restando
+	ADD mod_b           / Si el resultado < 0, recupera el último valor válido
+	JUMPI mod           / Retorna de la subrutina con el resto en AC
+
+mod_body, STORE mod_a   / Cuerpo del bucle: guarda el nuevo valor del dividendo
+	JUMP mod_loop       / Regresa al inicio del bucle
+
+/ Variables locales de la subrutina MOD
+mod_a, DEC 0            / Dividendo (se modifica durante el algoritmo)
+mod_b, DEC 0            / Divisor (permanece constante)
+
+/ MUL (MULTIPLICACIÓN)
+
+/ DESCRIPCIÓN:
+/ Calcula la multiplicación de dos números usando sumas sucesivas
+
+/ ALGORITMO:
+/ MUL(a, b):
+/   resultado = 0
+/   para i desde 1 hasta b:
+/     resultado = resultado + a
+/   retornar resultado
+
+/ ENTRADA:
+/   mul_a: Primer factor (valor que se suma repetidamente)
+/   mul_b: Segundo factor (número de veces que se suma)
+
+/ SALIDA:
+/   AC (Acumulador): Contiene el producto de mul_a × mul_b
+
+/ Multiplicación optimizada
+mul, DEC 0              / Variable que almacena la dirección de retorno
+
+	CLEAR               / Limpia el acumulador (AC = 0)
+	STORE mul_result    / Inicializa el resultado de la multiplicación en 0
+	
+	LOAD mul_b          / Carga el segundo factor (contador)
+	SKIPCOND 800        / Si mul_b >= 0, salta la siguiente instrucción
+	JUMP mul_fin        / Si mul_b < 0, termina (no se puede multiplicar)
+
+mul_loop, LOAD mul_result / Carga el resultado acumulado
+	ADD mul_a           / Suma mul_a al resultado (suma sucesiva)
+	STORE mul_result    / Guarda el nuevo resultado
+	LOAD mul_b          / Carga el contador
+	SUBT one            / Decrementa el contador en 1
+	STORE mul_b         / Guarda el nuevo valor del contador
+	SKIPCOND 800        / Si el contador >= 0, salta
+	JUMP mul_fin        / Si el contador < 0, termina el bucle
+	JUMP mul_loop       / Regresa al inicio del bucle
+
+mul_fin, LOAD mul_result / Carga el resultado final de la multiplicación
+	JUMPI mul           / Retorna de la subrutina
+
+/ Variables locales de la subrutina MUL
+mul_a, DEC 0            / Primer factor (valor que se suma repetidamente)
+mul_b, DEC 0            / Segundo factor (contador de sumas, se modifica)
+mul_result, DEC 0       / Resultado de la multiplicación (acumulador)

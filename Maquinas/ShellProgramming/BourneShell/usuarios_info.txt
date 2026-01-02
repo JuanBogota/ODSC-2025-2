@@ -1,0 +1,37 @@
+root:
+bin:bin
+daemon:daemon
+adm:adm
+lp:lp
+sync:sync
+shutdown:shutdown
+halt:halt
+mail:mail
+news:news
+uucp:uucp
+operator:operator
+games:games
+ftp:
+smmsp:smmsp
+mysql:MySQL
+rpc:RPC portmap user
+sshd:sshd
+gdm:GDM
+ntp:User for NTP
+icecc:User for Icecream distributed compiler
+oprofile:oprofile
+usbmux:User for usbmux daemon
+named:User for BIND
+sddm:User for SDDM
+pulse:User for PulseAudio
+dhcpcd:User for dhcpcd
+apache:User for Apache
+messagebus:User for D-BUS
+haldaemon:User for HAL
+polkitd:PolicyKit daemon owner
+pop:POP
+postfix:User for Postfix MTA
+dovecot:User for Dovecot processes
+dovenull:User for Dovecot login processing
+nobody:nobody
+ldap:OpenLDAP server

@@ -1,0 +1,17 @@
+// Sub48: Restador de 48 bits usando complemento a 2
+
+CHIP Sub48 {
+    IN a3[12], a2[12], a1[12], a0[12],
+       b3[12], b2[12], b1[12], b0[12];
+    OUT out3[12], out2[12], out1[12], out0[12];
+
+    PARTS:
+    // Negar b (complemento a 2)
+    Negate48(in3=b3, in2=b2, in1=b1, in0=b0, 
+             out3=negB3, out2=negB2, out1=negB1, out0=negB0);
+    
+    // Sumar a + (-b)
+    Add48(a3=a3, a2=a2, a1=a1, a0=a0, 
+          b3=negB3, b2=negB2, b1=negB1, b0=negB0,
+          out3=out3, out2=out2, out1=out1, out0=out0);
+}

@@ -1,0 +1,22 @@
+CHIP Negate48 {
+    IN in0[12], in1[12], in2[12], in3[12];
+    OUT out0[12], out1[12], out2[12], out3[12];
+
+    PARTS:
+    // Complemento a 1
+    Not12(in=in0, out=not0);
+    Not12(in=in1, out=not1);
+    Not12(in=in2, out=not2);
+    Not12(in=in3, out=not3);
+
+    // Constantes necesarias
+    OneLSB12(out=one);            // 000000000001
+    Replicate12(in=false, out=false12);  // 000000000000
+
+    // Complemento a 2: complemento a 1 + 1
+    Add48(
+        a0=not0, a1=not1, a2=not2, a3=not3,
+        b0=one,  b1=false12, b2=false12, b3=false12,
+        out0=out0, out1=out1, out2=out2, out3=out3
+    );
+}

@@ -1,0 +1,17 @@
+CHIP OneLSB12 {
+    OUT out[12];
+
+    PARTS:
+    Or(a=true, b=false, out=out[0]);
+    Or(a=false, b=false, out=out[1]);
+    Or(a=false, b=false, out=out[2]);
+    Or(a=false, b=false, out=out[3]);
+    Or(a=false, b=false, out=out[4]);
+    Or(a=false, b=false, out=out[5]);
+    Or(a=false, b=false, out=out[6]);
+    Or(a=false, b=false, out=out[7]);
+    Or(a=false, b=false, out=out[8]);
+    Or(a=false, b=false, out=out[9]);
+    Or(a=false, b=false, out=out[10]);
+    Or(a=false, b=false, out=out[11]);
+}

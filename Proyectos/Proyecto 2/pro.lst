@@ -1,0 +1,691 @@
+     Assembly listing for: pro.mas
+                Assembled: Mon Dec 08 20:06:43 GMT-05:00 2025
+
+         |                                          / Sistema de Ecuaciones Lineales con Cramer + Validacion Primos
+         |                                          / Formato de Salida:
+         |                                          / 1ra Linea: Solucion X
+         |                                          / 2da Linea: Solucion Y  
+         |                                          / 3ra Linea: Total de numeros primos encontrados
+         |                                          / 4ta Linea: Coprimos (1) o No Coprimos (0)
+         |                                          
+         |                 ORG 100                   
+         |                                          
+100 5000 |  Programa       INPUT                     
+101 2292 |                 STORE CantSist            
+         |                                                      
+102 1292 |  CicloPrinc     LOAD CantSist             
+103 8800 |                 SKIPCOND 800              
+104 91AB |                 JUMP Terminar             
+105 4293 |                 SUBT Uno                  
+106 2292 |                 STORE CantSist            
+         |                                          
+         |                                                      / --- ENTRADA DE COEFICIENTES ---
+107 5000 |                 INPUT                     
+108 2297 |                 STORE Coef_A              
+109 5000 |                 INPUT                     
+10A 2298 |                 STORE Coef_B              
+10B 5000 |                 INPUT                     
+10C 2299 |                 STORE Coef_C              
+10D 5000 |                 INPUT                     
+10E 229A |                 STORE Coef_D              
+10F 5000 |                 INPUT                     
+110 229B |                 STORE Coef_E              
+111 5000 |                 INPUT                     
+112 229C |                 STORE Coef_F              
+         |                                          
+         |                                                      / --- DETERMINANTE DEL SISTEMA (32 bits) ---
+113 1297 |                 LOAD Coef_A               
+114 22BA |                 STORE Operando1           
+115 129B |                 LOAD Coef_E               
+116 22BB |                 STORE Operando2           
+117 01E6 |                 JNS Mult32Bits            
+118 12BD |                 LOAD ResultHigh           
+119 22AB |                 STORE Temp1_H             
+11A 12BE |                 LOAD ResultLow            
+11B 22AC |                 STORE Temp1_L             
+11C 12BC |                 LOAD SignoMult            
+11D 22AD |                 STORE Temp1_Sign          
+         |                                          
+11E 1298 |                 LOAD Coef_B               
+11F 22BA |                 STORE Operando1           
+120 129A |                 LOAD Coef_D               
+121 22BB |                 STORE Operando2           
+122 01E6 |                 JNS Mult32Bits            
+123 12BD |                 LOAD ResultHigh           
+124 22AE |                 STORE Temp2_H             
+125 12BE |                 LOAD ResultLow            
+126 22AF |                 STORE Temp2_L             
+127 12BC |                 LOAD SignoMult            
+128 22B0 |                 STORE Temp2_Sign          
+         |                                          
+129 0214 |                 JNS Resta32Bits           
+12A 12BD |                 LOAD ResultHigh           
+12B 22B1 |                 STORE DetSist_H           
+12C 12BE |                 LOAD ResultLow            
+12D 22B2 |                 STORE DetSist_L           
+12E 12BF |                 LOAD SignoResult          
+12F 22B3 |                 STORE DetSist_Sign        
+         |                                          
+         |                                                      / --- DETERMINANTE PARA X ---
+130 1299 |                 LOAD Coef_C               
+131 22BA |                 STORE Operando1           
+132 129B |                 LOAD Coef_E               
+133 22BB |                 STORE Operando2           
+134 01E6 |                 JNS Mult32Bits            
+135 12BD |                 LOAD ResultHigh           
+136 22AB |                 STORE Temp1_H             
+137 12BE |                 LOAD ResultLow            
+138 22AC |                 STORE Temp1_L             
+139 12BC |                 LOAD SignoMult            
+13A 22AD |                 STORE Temp1_Sign          
+         |                                          
+13B 1298 |                 LOAD Coef_B               
+13C 22BA |                 STORE Operando1           
+13D 129C |                 LOAD Coef_F               
+13E 22BB |                 STORE Operando2           
+13F 01E6 |                 JNS Mult32Bits            
+140 12BD |                 LOAD ResultHigh           
+141 22AE |                 STORE Temp2_H             
+142 12BE |                 LOAD ResultLow            
+143 22AF |                 STORE Temp2_L             
+144 12BC |                 LOAD SignoMult            
+145 22B0 |                 STORE Temp2_Sign          
+         |                                          
+146 0214 |                 JNS Resta32Bits           
+147 12BD |                 LOAD ResultHigh           
+148 22B4 |                 STORE DetX_H              
+149 12BE |                 LOAD ResultLow            
+14A 22B5 |                 STORE DetX_L              
+14B 12BF |                 LOAD SignoResult          
+14C 22B6 |                 STORE DetX_Sign           
+         |                                          
+         |                                                      / --- DETERMINANTE PARA Y ---
+14D 1297 |                 LOAD Coef_A               
+14E 22BA |                 STORE Operando1           
+14F 129C |                 LOAD Coef_F               
+150 22BB |                 STORE Operando2           
+151 01E6 |                 JNS Mult32Bits            
+152 12BD |                 LOAD ResultHigh           
+153 22AB |                 STORE Temp1_H             
+154 12BE |                 LOAD ResultLow            
+155 22AC |                 STORE Temp1_L             
+156 12BC |                 LOAD SignoMult            
+157 22AD |                 STORE Temp1_Sign          
+         |                                          
+158 1299 |                 LOAD Coef_C               
+159 22BA |                 STORE Operando1           
+15A 129A |                 LOAD Coef_D               
+15B 22BB |                 STORE Operando2           
+15C 01E6 |                 JNS Mult32Bits            
+15D 12BD |                 LOAD ResultHigh           
+15E 22AE |                 STORE Temp2_H             
+15F 12BE |                 LOAD ResultLow            
+160 22AF |                 STORE Temp2_L             
+161 12BC |                 LOAD SignoMult            
+162 22B0 |                 STORE Temp2_Sign          
+         |                                          
+163 0214 |                 JNS Resta32Bits           
+164 12BD |                 LOAD ResultHigh           
+165 22B7 |                 STORE DetY_H              
+166 12BE |                 LOAD ResultLow            
+167 22B8 |                 STORE DetY_L              
+168 12BF |                 LOAD SignoResult          
+169 22B9 |                 STORE DetY_Sign           
+         |                                          
+         |                                                      / --- CALCULAR X = DetX / DetSist ---
+16A 12B4 |                 LOAD DetX_H               
+16B 22C0 |                 STORE NumHi               
+16C 12B5 |                 LOAD DetX_L               
+16D 22C1 |                 STORE NumLo               
+16E 12B6 |                 LOAD DetX_Sign            
+16F 22C2 |                 STORE NumSign             
+170 12B1 |                 LOAD DetSist_H            
+171 22C3 |                 STORE DenHi               
+172 12B2 |                 LOAD DetSist_L            
+173 22C4 |                 STORE DenLo               
+174 12B3 |                 LOAD DetSist_Sign         
+175 22C5 |                 STORE DenSign             
+         |                                                      
+176 025F |                 JNS Division32            
+177 6000 |                 OUTPUT                   / SALIDA: X
+         |                                                      
+         |                                                      / ALMACENAR X
+178 12C6 |                 LOAD Cociente             
+179 229D |                 STORE ValorX              
+17A 12C7 |                 LOAD SignoFinal           
+17B 229E |                 STORE SignoX              
+         |                                          
+         |                                                      / --- CALCULAR Y = DetY / DetSist ---
+17C 12B7 |                 LOAD DetY_H               
+17D 22C0 |                 STORE NumHi               
+17E 12B8 |                 LOAD DetY_L               
+17F 22C1 |                 STORE NumLo               
+180 12B9 |                 LOAD DetY_Sign            
+181 22C2 |                 STORE NumSign             
+         |                                                      
+182 025F |                 JNS Division32            
+183 6000 |                 OUTPUT                   / SALIDA: Y
+         |                                          
+         |                                                      / ALMACENAR Y
+184 12C6 |                 LOAD Cociente             
+185 229F |                 STORE ValorY              
+186 12C7 |                 LOAD SignoFinal           
+187 22A0 |                 STORE SignoY              
+         |                                          
+         |                                                      / ===========================================
+         |                                                      / VERIFICACION DE PRIMOS Y COPRIMOS
+         |                                                      / ===========================================
+         |                                          
+         |                                                      / --- CONTEO DE PRIMOS ---
+188 1295 |                 LOAD Cero                 
+189 22A1 |                 STORE ContadorP           
+         |                                          
+         |                                                      / Verificar si X es primo
+18A 129D |                 LOAD ValorX               
+18B 22A2 |                 STORE NumChequear         
+18C 129E |                 LOAD SignoX               
+18D 22A3 |                 STORE SignoChequear       
+18E 01AC |                 JNS EsPrimo               
+18F 12A4 |                 LOAD EsPrimoRes           
+190 32A1 |                 ADD ContadorP             
+191 22A1 |                 STORE ContadorP           
+         |                                          
+         |                                                      / Verificar si Y es primo
+192 129F |                 LOAD ValorY               
+193 22A2 |                 STORE NumChequear         
+194 12A0 |                 LOAD SignoY               
+195 22A3 |                 STORE SignoChequear       
+196 01AC |                 JNS EsPrimo               
+197 12A4 |                 LOAD EsPrimoRes           
+198 32A1 |                 ADD ContadorP             
+199 22A1 |                 STORE ContadorP           
+         |                                          
+         |                                                      / Salida: Cantidad de Primos
+19A 12A1 |                 LOAD ContadorP            
+19B 6000 |                 OUTPUT                   / LINEA 3
+         |                                          
+         |                                                      / --- VERIFICAR SI SON COPRIMOS ---
+19C 129D |                 LOAD ValorX               
+19D 22A9 |                 STORE MCD_X               
+19E 129F |                 LOAD ValorY               
+19F 22AA |                 STORE MCD_Y               
+1A0 01CD |                 JNS MaxComDiv             
+         |                                                      
+         |                                                      / Si MCD == 1, son coprimos
+1A1 12A9 |                 LOAD MCD_X                
+1A2 4293 |                 SUBT Uno                  
+1A3 8400 |                 SKIPCOND 400              
+1A4 91A8 |                 JUMP NoSonCopr            
+1A5 1293 |                 LOAD Uno                  
+1A6 6000 |                 OUTPUT                   / LINEA 4
+1A7 91AA |                 JUMP FinCiclo             
+         |                                          
+1A8 1295 |  NoSonCopr      LOAD Cero                 
+1A9 6000 |                 OUTPUT                   / LINEA 4
+         |                                          
+1AA 9102 |  FinCiclo       JUMP CicloPrinc           
+         |                                          
+1AB 7000 |  Terminar       HALT                      
+         |                                          
+         |                                          
+         |                                          / ==========================================================
+         |                                          / SUBRUTINA: ESPRIMO
+         |                                          / Entradas: NumChequear, SignoChequear
+         |                                          / Salida: EsPrimoRes (1=Primo, 0=No Primo)
+         |                                          / ==========================================================
+1AC 0000 |  EsPrimo        HEX 0                     
+1AD 1295 |                 LOAD Cero                 
+1AE 22A4 |                 STORE EsPrimoRes          
+         |                                          
+         |                                                      / Negativo no es primo
+1AF 12A3 |                 LOAD SignoChequear        
+1B0 8400 |                 SKIPCOND 400              
+1B1 C1AC |                 JUMPI EsPrimo             
+         |                                          
+         |                                                      / Menor que 2 no es primo
+1B2 12A2 |                 LOAD NumChequear          
+1B3 4294 |                 SUBT Dos                  
+1B4 8000 |                 SKIPCOND 000              
+1B5 91B7 |                 JUMP IniciarChk           
+1B6 C1AC |                 JUMPI EsPrimo             
+         |                                          
+1B7 1294 |  IniciarChk     LOAD Dos                  
+1B8 22A5 |                 STORE Divisor             
+         |                                          
+1B9 12A2 |  BuclePrimo     LOAD NumChequear          
+1BA 42A5 |                 SUBT Divisor              
+1BB 8800 |                 SKIPCOND 800              
+1BC 91CA |                 JUMP SiEsPrimo            
+         |                                          
+         |                                                      / Verificar si es divisible
+1BD 12A2 |                 LOAD NumChequear          
+1BE 22A6 |                 STORE Numerador           
+1BF 12A5 |                 LOAD Divisor              
+1C0 22A7 |                 STORE Denominador         
+1C1 01DC |                 JNS RestoDiv              
+         |                                                      
+1C2 12A8 |                 LOAD Residuo              
+1C3 8400 |                 SKIPCOND 400              
+1C4 91C6 |                 JUMP SiguienteDiv         
+1C5 C1AC |                 JUMPI EsPrimo             
+         |                                          
+1C6 12A5 |  SiguienteDiv   LOAD Divisor              
+1C7 3293 |                 ADD Uno                   
+1C8 22A5 |                 STORE Divisor             
+1C9 91B9 |                 JUMP BuclePrimo           
+         |                                          
+1CA 1293 |  SiEsPrimo      LOAD Uno                  
+1CB 22A4 |                 STORE EsPrimoRes          
+1CC C1AC |                 JUMPI EsPrimo             
+         |                                          
+         |                                          / ==========================================================
+         |                                          / SUBRUTINA: MAXCOMDIV (MCD usando Euclides)
+         |                                          / Entradas: MCD_X, MCD_Y
+         |                                          / Salida: MCD_X contiene el resultado
+         |                                          / ==========================================================
+1CD 0000 |  MaxComDiv      HEX 0                     
+1CE 12AA |  BucleMCD       LOAD MCD_Y                
+1CF 8400 |                 SKIPCOND 400              
+1D0 91D2 |                 JUMP CalcularMCD          
+1D1 C1CD |                 JUMPI MaxComDiv           
+         |                                          
+1D2 12A9 |  CalcularMCD    LOAD MCD_X                
+1D3 22A6 |                 STORE Numerador           
+1D4 12AA |                 LOAD MCD_Y                
+1D5 22A7 |                 STORE Denominador         
+1D6 01DC |                 JNS RestoDiv              
+         |                                                      
+1D7 12AA |                 LOAD MCD_Y                
+1D8 22A9 |                 STORE MCD_X               
+1D9 12A8 |                 LOAD Residuo              
+1DA 22AA |                 STORE MCD_Y               
+1DB 91CE |                 JUMP BucleMCD             
+         |                                          
+         |                                          
+         |                                          / ==========================================================
+         |                                          / SUBRUTINA: RESTODIV (Calcula Resto)
+         |                                          / Entradas: Numerador, Denominador
+         |                                          / Salida: Residuo
+         |                                          / ==========================================================
+1DC 0000 |  RestoDiv       HEX 0                     
+1DD 12A6 |                 LOAD Numerador            
+1DE 22A8 |                 STORE Residuo             
+1DF 12A8 |  BucleResto     LOAD Residuo              
+1E0 42A7 |                 SUBT Denominador          
+1E1 8000 |                 SKIPCOND 000              
+1E2 91E4 |                 JUMP SeguirResto          
+1E3 C1DC |                 JUMPI RestoDiv            
+1E4 22A8 |  SeguirResto    STORE Residuo             
+1E5 91DF |                 JUMP BucleResto           
+         |                                          
+         |                                          
+         |                                          / ==========================================================
+         |                                          / OPERACIONES ARITMETICAS DE 32 BITS
+         |                                          / ==========================================================
+1E6 0000 |  Mult32Bits     HEX 0                     
+1E7 1295 |                 LOAD Cero                 
+1E8 22BD |                 STORE ResultHigh          
+1E9 22BE |                 STORE ResultLow           
+1EA 22BC |                 STORE SignoMult           
+1EB 12BA |                 LOAD Operando1            
+1EC 8000 |                 SKIPCOND 000              
+1ED 91F3 |                 JUMP VerifOp2             
+1EE 1295 |                 LOAD Cero                 
+1EF 42BA |                 SUBT Operando1            
+1F0 22BA |                 STORE Operando1           
+1F1 1293 |                 LOAD Uno                  
+1F2 22BC |                 STORE SignoMult           
+1F3 12BB |  VerifOp2       LOAD Operando2            
+1F4 8000 |                 SKIPCOND 000              
+1F5 9202 |                 JUMP EjecutarMult         
+1F6 1295 |                 LOAD Cero                 
+1F7 42BB |                 SUBT Operando2            
+1F8 22BB |                 STORE Operando2           
+1F9 12BC |                 LOAD SignoMult            
+1FA 4293 |                 SUBT Uno                  
+1FB 8400 |                 SKIPCOND 400              
+1FC 9200 |                 JUMP AsignarS1            
+1FD 1295 |                 LOAD Cero                 
+1FE 22BC |                 STORE SignoMult           
+1FF 9202 |                 JUMP EjecutarMult         
+200 1293 |  AsignarS1      LOAD Uno                  
+201 22BC |                 STORE SignoMult           
+202 12BB |  EjecutarMult   LOAD Operando2            
+203 8800 |                 SKIPCOND 800              
+204 9213 |                 JUMP FinMult              
+205 4293 |                 SUBT Uno                  
+206 22BB |                 STORE Operando2           
+207 12BE |                 LOAD ResultLow            
+208 32BA |                 ADD Operando1             
+209 22BE |                 STORE ResultLow           
+20A 4296 |                 SUBT BaseNum              
+20B 8000 |                 SKIPCOND 000              
+20C 920E |                 JUMP AcarreoMult          
+20D 9202 |                 JUMP EjecutarMult         
+20E 22BE |  AcarreoMult    STORE ResultLow           
+20F 12BD |                 LOAD ResultHigh           
+210 3293 |                 ADD Uno                   
+211 22BD |                 STORE ResultHigh          
+212 9202 |                 JUMP EjecutarMult         
+213 C1E6 |  FinMult        JUMPI Mult32Bits          
+         |                                          
+214 0000 |  Resta32Bits    HEX 0                     
+215 12AD |                 LOAD Temp1_Sign           
+216 42B0 |                 SUBT Temp2_Sign           
+217 8400 |                 SKIPCOND 400              
+218 9225 |                 JUMP SignosDifer          
+219 12AB |                 LOAD Temp1_H              
+21A 42AE |                 SUBT Temp2_H              
+21B 8400 |                 SKIPCOND 400              
+21C 9222 |                 JUMP CompHi               
+21D 12AC |                 LOAD Temp1_L              
+21E 42AF |                 SUBT Temp2_L              
+21F 8000 |                 SKIPCOND 000              
+220 9237 |                 JUMP T1Mayor              
+221 9248 |                 JUMP T2Mayor              
+222 8000 |  CompHi         SKIPCOND 000              
+223 9237 |                 JUMP T1Mayor              
+224 9248 |                 JUMP T2Mayor              
+225 12AD |  SignosDifer    LOAD Temp1_Sign           
+226 22BF |                 STORE SignoResult         
+227 12AC |                 LOAD Temp1_L              
+228 32AF |                 ADD Temp2_L               
+229 22BE |                 STORE ResultLow           
+22A 4296 |                 SUBT BaseNum              
+22B 8000 |                 SKIPCOND 000              
+22C 922F |                 JUMP SumarAcarreo         
+22D 12BE |                 LOAD ResultLow            
+22E 9233 |                 JUMP SumarHigh            
+22F 22BE |  SumarAcarreo   STORE ResultLow           
+230 12AB |                 LOAD Temp1_H              
+231 3293 |                 ADD Uno                   
+232 22AB |                 STORE Temp1_H             
+233 12AB |  SumarHigh      LOAD Temp1_H              
+234 32AE |                 ADD Temp2_H               
+235 22BD |                 STORE ResultHigh          
+236 C214 |                 JUMPI Resta32Bits         
+237 12AD |  T1Mayor        LOAD Temp1_Sign           
+238 22BF |                 STORE SignoResult         
+239 12AC |                 LOAD Temp1_L              
+23A 42AF |                 SUBT Temp2_L              
+23B 8000 |                 SKIPCOND 000              
+23C 9243 |                 JUMP SinPrestamo          
+23D 3296 |                 ADD BaseNum               
+23E 22BE |                 STORE ResultLow           
+23F 12AB |                 LOAD Temp1_H              
+240 4293 |                 SUBT Uno                  
+241 22AB |                 STORE Temp1_H             
+242 9244 |                 JUMP RestarHigh           
+243 22BE |  SinPrestamo    STORE ResultLow           
+244 12AB |  RestarHigh     LOAD Temp1_H              
+245 42AE |                 SUBT Temp2_H              
+246 22BD |                 STORE ResultHigh          
+247 C214 |                 JUMPI Resta32Bits         
+248 12AD |  T2Mayor        LOAD Temp1_Sign           
+249 8400 |                 SKIPCOND 400              
+24A 924E |                 JUMP HacerPosit           
+24B 1293 |                 LOAD Uno                  
+24C 22BF |                 STORE SignoResult         
+24D 9250 |                 JUMP RestaInversa         
+24E 1295 |  HacerPosit     LOAD Cero                 
+24F 22BF |                 STORE SignoResult         
+250 12AF |  RestaInversa   LOAD Temp2_L              
+251 42AC |                 SUBT Temp1_L              
+252 8000 |                 SKIPCOND 000              
+253 925A |                 JUMP SinPrest2            
+254 3296 |                 ADD BaseNum               
+255 22BE |                 STORE ResultLow           
+256 12AE |                 LOAD Temp2_H              
+257 4293 |                 SUBT Uno                  
+258 22AE |                 STORE Temp2_H             
+259 925B |                 JUMP RestarH2             
+25A 22BE |  SinPrest2      STORE ResultLow           
+25B 12AE |  RestarH2       LOAD Temp2_H              
+25C 42AB |                 SUBT Temp1_H              
+25D 22BD |                 STORE ResultHigh          
+25E C214 |                 JUMPI Resta32Bits         
+         |                                          
+25F 0000 |  Division32     HEX 0                     
+260 1295 |                 LOAD Cero                 
+261 22C6 |                 STORE Cociente            
+262 12C2 |                 LOAD NumSign              
+263 42C5 |                 SUBT DenSign              
+264 8400 |                 SKIPCOND 400              
+265 9269 |                 JUMP ResNegativo          
+266 1295 |                 LOAD Cero                 
+267 22C7 |                 STORE SignoFinal          
+268 926B |                 JUMP CicloDiv             
+269 1293 |  ResNegativo    LOAD Uno                  
+26A 22C7 |                 STORE SignoFinal          
+26B 12C0 |  CicloDiv       LOAD NumHi                
+26C 42C3 |                 SUBT DenHi                
+26D 8000 |                 SKIPCOND 000              
+26E 9270 |                 JUMP VerifLo              
+26F 928A |                 JUMP FinDiv               
+270 8800 |  VerifLo        SKIPCOND 800              
+271 9273 |                 JUMP HighIgual            
+272 9278 |                 JUMP RestarDiv            
+273 12C1 |  HighIgual      LOAD NumLo                
+274 42C4 |                 SUBT DenLo                
+275 8000 |                 SKIPCOND 000              
+276 9278 |                 JUMP RestarDiv            
+277 928A |                 JUMP FinDiv               
+278 12C1 |  RestarDiv      LOAD NumLo                
+279 42C4 |                 SUBT DenLo                
+27A 8000 |                 SKIPCOND 000              
+27B 9282 |                 JUMP SinPrestamoDiv       
+27C 3296 |                 ADD BaseNum               
+27D 22C1 |                 STORE NumLo               
+27E 12C0 |                 LOAD NumHi                
+27F 4293 |                 SUBT Uno                  
+280 22C0 |                 STORE NumHi               
+281 9283 |                 JUMP RestarHighDiv        
+282 22C1 |  SinPrestamoDiv STORE NumLo               
+283 12C0 |  RestarHighDiv  LOAD NumHi                
+284 42C3 |                 SUBT DenHi                
+285 22C0 |                 STORE NumHi               
+286 12C6 |                 LOAD Cociente             
+287 3293 |                 ADD Uno                   
+288 22C6 |                 STORE Cociente            
+289 926B |                 JUMP CicloDiv             
+28A 12C7 |  FinDiv         LOAD SignoFinal           
+28B 8800 |                 SKIPCOND 800              
+28C 9290 |                 JUMP RetornarPos          
+28D 1295 |                 LOAD Cero                 
+28E 42C6 |                 SUBT Cociente             
+28F C25F |                 JUMPI Division32          
+290 12C6 |  RetornarPos    LOAD Cociente             
+291 C25F |                 JUMPI Division32          
+         |                                          
+         |                                          / =================================================
+         |                                          / DECLARACION DE VARIABLES
+         |                                          / =================================================
+292 0000 |  CantSist       DEC 0                     
+293 0001 |  Uno            DEC 1                     
+294 0002 |  Dos            DEC 2                     
+295 0000 |  Cero           DEC 0                     
+296 2710 |  BaseNum        DEC 10000                 
+         |                                          
+         |                                          / Coeficientes de entrada
+297 0000 |  Coef_A         DEC 0                     
+298 0000 |  Coef_B         DEC 0                     
+299 0000 |  Coef_C         DEC 0                     
+29A 0000 |  Coef_D         DEC 0                     
+29B 0000 |  Coef_E         DEC 0                     
+29C 0000 |  Coef_F         DEC 0                     
+         |                                          
+         |                                          / Variables para analisis
+29D 0000 |  ValorX         DEC 0                     
+29E 0000 |  SignoX         DEC 0                     
+29F 0000 |  ValorY         DEC 0                     
+2A0 0000 |  SignoY         DEC 0                     
+2A1 0000 |  ContadorP      DEC 0                     
+2A2 0000 |  NumChequear    DEC 0                     
+2A3 0000 |  SignoChequear  DEC 0                     
+2A4 0000 |  EsPrimoRes     DEC 0                     
+2A5 0000 |  Divisor        DEC 0                     
+2A6 0000 |  Numerador      DEC 0                     
+2A7 0000 |  Denominador    DEC 0                     
+2A8 0000 |  Residuo        DEC 0                     
+2A9 0000 |  MCD_X          DEC 0                     
+2AA 0000 |  MCD_Y          DEC 0                     
+         |                                          
+         |                                          / Variables de 32 bits
+2AB 0000 |  Temp1_H        DEC 0                     
+2AC 0000 |  Temp1_L        DEC 0                     
+2AD 0000 |  Temp1_Sign     DEC 0                     
+2AE 0000 |  Temp2_H        DEC 0                     
+2AF 0000 |  Temp2_L        DEC 0                     
+2B0 0000 |  Temp2_Sign     DEC 0                     
+2B1 0000 |  DetSist_H      DEC 0                     
+2B2 0000 |  DetSist_L      DEC 0                     
+2B3 0000 |  DetSist_Sign   DEC 0                     
+2B4 0000 |  DetX_H         DEC 0                     
+2B5 0000 |  DetX_L         DEC 0                     
+2B6 0000 |  DetX_Sign      DEC 0                     
+2B7 0000 |  DetY_H         DEC 0                     
+2B8 0000 |  DetY_L         DEC 0                     
+2B9 0000 |  DetY_Sign      DEC 0                     
+2BA 0000 |  Operando1      DEC 0                     
+2BB 0000 |  Operando2      DEC 0                     
+2BC 0000 |  SignoMult      DEC 0                     
+2BD 0000 |  ResultHigh     DEC 0                     
+2BE 0000 |  ResultLow      DEC 0                     
+2BF 0000 |  SignoResult    DEC 0                     
+2C0 0000 |  NumHi          DEC 0                     
+2C1 0000 |  NumLo          DEC 0                     
+2C2 0000 |  NumSign        DEC 0                     
+2C3 0000 |  DenHi          DEC 0                     
+2C4 0000 |  DenLo          DEC 0                     
+2C5 0000 |  DenSign        DEC 0                     
+2C6 0000 |  Cociente       DEC 0                     
+2C7 0000 |  SignoFinal     DEC 0                     
+
+Assembly successful.
+
+         SYMBOL TABLE
+         ----------------------------------------------------------
+          Symbol         | Defined | References 
+         ----------------+---------+-------------------------------
+          AcarreoMult    |   20E   | 20C
+          AsignarS1      |   200   | 1FC
+          BaseNum        |   296   | 20A, 22A, 23D, 254, 27C
+          BucleMCD       |   1CE   | 1DB
+          BuclePrimo     |   1B9   | 1C9
+          BucleResto     |   1DF   | 1E5
+          CalcularMCD    |   1D2   | 1D0
+          CantSist       |   292   | 101, 102, 106
+          Cero           |   295   | 188, 1A8, 1AD, 1E7, 1EE, 1F6, 
+                         |         | 1FD, 24E, 260, 266, 28D
+          CicloDiv       |   26B   | 268, 289
+          CicloPrinc     |   102   | 1AA
+          Cociente       |   2C6   | 178, 184, 261, 286, 288, 28E, 
+                         |         | 290
+          Coef_A         |   297   | 108, 113, 14D
+          Coef_B         |   298   | 10A, 11E, 13B
+          Coef_C         |   299   | 10C, 130, 158
+          Coef_D         |   29A   | 10E, 120, 15A
+          Coef_E         |   29B   | 110, 115, 132
+          Coef_F         |   29C   | 112, 13D, 14F
+          CompHi         |   222   | 21C
+          ContadorP      |   2A1   | 189, 190, 191, 198, 199, 19A
+          DenHi          |   2C3   | 171, 26C, 284
+          DenLo          |   2C4   | 173, 274, 279
+          DenSign        |   2C5   | 175, 263
+          Denominador    |   2A7   | 1C0, 1D5, 1E0
+          DetSist_H      |   2B1   | 12B, 170
+          DetSist_L      |   2B2   | 12D, 172
+          DetSist_Sign   |   2B3   | 12F, 174
+          DetX_H         |   2B4   | 148, 16A
+          DetX_L         |   2B5   | 14A, 16C
+          DetX_Sign      |   2B6   | 14C, 16E
+          DetY_H         |   2B7   | 165, 17C
+          DetY_L         |   2B8   | 167, 17E
+          DetY_Sign      |   2B9   | 169, 180
+          Division32     |   25F   | 176, 182, 28F, 291
+          Divisor        |   2A5   | 1B8, 1BA, 1BF, 1C6, 1C8
+          Dos            |   294   | 1B3, 1B7
+          EjecutarMult   |   202   | 1F5, 1FF, 20D, 212
+          EsPrimo        |   1AC   | 18E, 196, 1B1, 1B6, 1C5, 1CC
+          EsPrimoRes     |   2A4   | 18F, 197, 1AE, 1CB
+          FinCiclo       |   1AA   | 1A7
+          FinDiv         |   28A   | 26F, 277
+          FinMult        |   213   | 204
+          HacerPosit     |   24E   | 24A
+          HighIgual      |   273   | 271
+          IniciarChk     |   1B7   | 1B5
+          MCD_X          |   2A9   | 19D, 1A1, 1D2, 1D8
+          MCD_Y          |   2AA   | 19F, 1CE, 1D4, 1D7, 1DA
+          MaxComDiv      |   1CD   | 1A0, 1D1
+          Mult32Bits     |   1E6   | 117, 122, 134, 13F, 151, 15C, 
+                         |         | 213
+          NoSonCopr      |   1A8   | 1A4
+          NumChequear    |   2A2   | 18B, 193, 1B2, 1B9, 1BD
+          NumHi          |   2C0   | 16B, 17D, 26B, 27E, 280, 283, 
+                         |         | 285
+          NumLo          |   2C1   | 16D, 17F, 273, 278, 27D, 282
+          NumSign        |   2C2   | 16F, 181, 262
+          Numerador      |   2A6   | 1BE, 1D3, 1DD
+          Operando1      |   2BA   | 114, 11F, 131, 13C, 14E, 159, 
+                         |         | 1EB, 1EF, 1F0, 208
+          Operando2      |   2BB   | 116, 121, 133, 13E, 150, 15B, 
+                         |         | 1F3, 1F7, 1F8, 202, 206
+          Programa       |   100   | 
+          ResNegativo    |   269   | 265
+          Residuo        |   2A8   | 1C2, 1D9, 1DE, 1DF, 1E4
+          Resta32Bits    |   214   | 129, 146, 163, 236, 247, 25E
+          RestaInversa   |   250   | 24D
+          RestarDiv      |   278   | 272, 276
+          RestarH2       |   25B   | 259
+          RestarHigh     |   244   | 242
+          RestarHighDiv  |   283   | 281
+          RestoDiv       |   1DC   | 1C1, 1D6, 1E3
+          ResultHigh     |   2BD   | 118, 123, 12A, 135, 140, 147, 
+                         |         | 152, 15D, 164, 1E8, 20F, 211, 
+                         |         | 235, 246, 25D
+          ResultLow      |   2BE   | 11A, 125, 12C, 137, 142, 149, 
+                         |         | 154, 15F, 166, 1E9, 207, 209, 
+                         |         | 20E, 229, 22D, 22F, 23E, 243, 
+                         |         | 255, 25A
+          RetornarPos    |   290   | 28C
+          SeguirResto    |   1E4   | 1E2
+          SiEsPrimo      |   1CA   | 1BC
+          SignoChequear  |   2A3   | 18D, 195, 1AF
+          SignoFinal     |   2C7   | 17A, 186, 267, 26A, 28A
+          SignoMult      |   2BC   | 11C, 127, 139, 144, 156, 161, 
+                         |         | 1EA, 1F2, 1F9, 1FE, 201
+          SignoResult    |   2BF   | 12E, 14B, 168, 226, 238, 24C, 
+                         |         | 24F
+          SignoX         |   29E   | 17B, 18C
+          SignoY         |   2A0   | 187, 194
+          SignosDifer    |   225   | 218
+          SiguienteDiv   |   1C6   | 1C4
+          SinPrest2      |   25A   | 253
+          SinPrestamo    |   243   | 23C
+          SinPrestamoDiv |   282   | 27B
+          SumarAcarreo   |   22F   | 22C
+          SumarHigh      |   233   | 22E
+          T1Mayor        |   237   | 220, 223
+          T2Mayor        |   248   | 221, 224
+          Temp1_H        |   2AB   | 119, 136, 153, 219, 230, 232, 
+                         |         | 233, 23F, 241, 244, 25C
+          Temp1_L        |   2AC   | 11B, 138, 155, 21D, 227, 239, 
+                         |         | 251
+          Temp1_Sign     |   2AD   | 11D, 13A, 157, 215, 225, 237, 
+                         |         | 248
+          Temp2_H        |   2AE   | 124, 141, 15E, 21A, 234, 245, 
+                         |         | 256, 258, 25B
+          Temp2_L        |   2AF   | 126, 143, 160, 21E, 228, 23A, 
+                         |         | 250
+          Temp2_Sign     |   2B0   | 128, 145, 162, 216
+          Terminar       |   1AB   | 104
+          Uno            |   293   | 105, 1A2, 1A5, 1C7, 1CA, 1F1, 
+                         |         | 1FA, 200, 205, 210, 231, 240, 
+                         |         | 24B, 257, 269, 27F, 287
+          ValorX         |   29D   | 179, 18A, 19C
+          ValorY         |   29F   | 185, 192, 19E
+          VerifLo        |   270   | 26E
+          VerifOp2       |   1F3   | 1ED
+         ----------------------------------------------------------
+
+

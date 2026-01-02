@@ -1,0 +1,74 @@
+     Assembly listing for: sumamn.mas
+                Assembled: Fri Oct 31 12:10:12 COT 2025
+
+         |           ORG 100             
+100 5000 |  START    INPUT              / Leer cantidad de casos
+101 2123 |           STORE T             
+         |                              
+102 1123 |  CASO     LOAD T             / Verificar si T == 0
+103 8400 |           SKIPCOND 400        
+104 9106 |           JUMP LEERCASO      / Si no es cero, procesar caso
+105 911E |           JUMP FIN           / Si es cero, terminar
+         |                              
+106 5000 |  LEERCASO INPUT               
+107 2120 |           STORE M             
+108 5000 |           INPUT               
+109 2121 |           STORE N             
+         |                              
+10A A000 |           CLEAR               
+10B 2122 |           STORE SUM           
+         |                              
+10C 1120 |  LOOP     LOAD M              
+10D 4121 |           SUBT N              
+10E 8800 |           SKIPCOND 800        
+10F 9111 |           JUMP CONTINUE       
+110 9118 |           JUMP MOSTRAR       / si M > N, salgo del bucle
+         |                              
+111 1122 |  CONTINUE LOAD SUM            
+112 3120 |           ADD M               
+113 2122 |           STORE SUM           
+114 1120 |           LOAD M              
+115 3124 |           ADD ONE             
+116 2120 |           STORE M             
+117 910C |           JUMP LOOP           
+         |                              
+118 1122 |  MOSTRAR  LOAD SUM           / Imprimir resultado del caso
+119 6000 |           OUTPUT              
+         |                              
+11A 1123 |           LOAD T             / T = T - 1
+11B 4124 |           SUBT ONE            
+11C 2123 |           STORE T             
+         |                              
+11D 9102 |           JUMP CASO          / Siguiente caso
+         |                              
+11E 7000 |  FIN      HALT                
+         |                              
+11F ?300 |           ORG 300             
+   **** ORiGination directive must be first noncomment line of program 
+120 0000 |  M        DEC 0               
+121 0000 |  N        DEC 0               
+122 0000 |  SUM      DEC 0               
+123 0000 |  T        DEC 0               
+124 0001 |  ONE      DEC 1               
+
+1 error found.  Assembly unsuccessful.
+
+         SYMBOL TABLE
+         ----------------------------------------------------
+          Symbol   | Defined | References 
+         ----------+---------+-------------------------------
+          CASO     |   102   | 11D
+          CONTINUE |   111   | 10F
+          FIN      |   11E   | 105
+          LEERCASO |   106   | 104
+          LOOP     |   10C   | 117
+          M        |   120   | 107, 10C, 112, 114, 116
+          MOSTRAR  |   118   | 110
+          N        |   121   | 109, 10D
+          ONE      |   124   | 115, 11B
+          START    |   100   | 
+          SUM      |   122   | 10B, 111, 113, 118
+          T        |   123   | 101, 102, 11A, 11C
+         ----------------------------------------------------
+
+

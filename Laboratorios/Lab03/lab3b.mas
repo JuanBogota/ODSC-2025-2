@@ -1,0 +1,68 @@
+ORG 100
+    INPUT
+    STORE A
+    INPUT
+    STORE B
+    INPUT
+    STORE C
+
+    /--------------------------
+    / Encontrar el máximo
+    /--------------------------
+    LOAD A
+    STORE MAX
+
+    LOAD B
+    SUBT MAX
+    SKIPCOND 800         / Si B > MAX
+    JUMP SKIP_B_GREATER
+    LOAD B
+    STORE MAX
+SKIP_B_GREATER, LOAD C
+    SUBT MAX
+    SKIPCOND 800         / Si C > MAX
+    JUMP SKIP_C_GREATER
+    LOAD C
+    STORE MAX
+SKIP_C_GREATER, LOAD MAX
+    STORE MAX
+
+    /--------------------------
+    / Encontrar el mínimo
+    /--------------------------
+    LOAD A
+    STORE MIN
+
+    LOAD B
+    SUBT MIN
+    SKIPCOND 000         / Si AC < 0 => B < MIN
+    JUMP SKIP_B_LESS
+    LOAD B
+    STORE MIN
+SKIP_B_LESS, LOAD C
+    SUBT MIN
+    SKIPCOND 000         / Si AC < 0 => C < MIN
+    JUMP SKIP_C_LESS
+    LOAD C
+    STORE MIN
+SKIP_C_LESS, LOAD MIN
+    STORE MIN
+
+    /--------------------------
+    / Sumar MAX + MIN
+    /--------------------------
+    LOAD MAX
+    ADD MIN
+    OUTPUT
+    HALT
+
+/--------------------------
+/ Variables
+/--------------------------
+A,      DEC 0
+B,      DEC 0
+C,      DEC 0
+MAX,    DEC 0
+MIN,    DEC 0
+
+END

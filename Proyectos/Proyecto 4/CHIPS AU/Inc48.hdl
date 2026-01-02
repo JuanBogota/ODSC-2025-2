@@ -1,0 +1,10 @@
+// Inc48: Incrementa en 1 un número de 48 bits
+CHIP Inc48 {
+    IN in3[12], in2[12], in1[12], in0[12];
+    OUT out3[12], out2[12], out1[12], out0[12];
+
+    PARTS:
+    Add48(a3=in3, a2=in2, a1=in1, a0=in0,
+          b3=false, b2=false, b1=false, b0[0]=true, b0[1..11]=false,
+          out3=out3, out2=out2, out1=out1, out0=out0);
+}

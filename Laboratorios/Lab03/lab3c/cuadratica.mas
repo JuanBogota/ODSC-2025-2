@@ -1,0 +1,142 @@
+ORG 100
+START,  INPUT
+        STORE T
+CASE,   LOAD T
+        SKIPCOND 400
+        JUMP PROCESS
+        JUMP FIN
+PROCESS, INPUT
+         STORE A
+         INPUT
+         STORE B
+         INPUT
+         STORE C
+        LOAD B
+        SKIPCOND 000
+        JUMP B_POS
+        LOAD ZERO
+        SUBT B
+        STORE TB
+        JUMP B2_INIT
+B_POS,  LOAD B
+        STORE TB
+B2_INIT, CLEAR
+        STORE B2_PROD
+        LOAD TB
+        STORE B2_CNT
+B2_LOOP, LOAD B2_CNT
+        SKIPCOND 400
+        JUMP B2_BODY
+        JUMP B2_DONE
+B2_BODY, LOAD B2_PROD
+        ADD TB
+        STORE B2_PROD
+        LOAD B2_CNT
+        SUBT ONE
+        STORE B2_CNT
+        JUMP B2_LOOP
+B2_DONE, LOAD A
+        SKIPCOND 000
+        JUMP A_POS
+        LOAD ZERO
+        SUBT A
+        STORE TA
+        LOAD ONE
+        STORE SIGNA
+        JUMP AC_INIT
+A_POS,  LOAD A
+        STORE TA
+        LOAD ZERO
+        STORE SIGNA
+AC_INIT, LOAD C
+        SKIPCOND 000
+        JUMP C_POS
+        LOAD ZERO
+        SUBT C
+        STORE TC
+        LOAD ONE
+        STORE SIGNC
+        JUMP MUL_INIT
+C_POS,  LOAD C
+        STORE TC
+        LOAD ZERO
+        STORE SIGNC
+MUL_INIT, CLEAR
+        STORE AC_PROD
+        LOAD TA
+        STORE AC_CNT
+AC_LOOP, LOAD AC_CNT
+        SKIPCOND 400
+        JUMP AC_BODY
+        JUMP AC_DONE
+AC_BODY, LOAD AC_PROD
+        ADD TC
+        STORE AC_PROD
+        LOAD AC_CNT
+        SUBT ONE
+        STORE AC_CNT
+        JUMP AC_LOOP
+AC_DONE, LOAD SIGNA
+        SUBT SIGNC
+        SKIPCOND 400
+        JUMP MAKE_NEG
+        JUMP MAKE_POS
+MAKE_NEG, LOAD ZERO
+        SUBT AC_PROD
+        STORE AC_PROD
+        JUMP AFTER_SIGN
+MAKE_POS, JUMP AFTER_SIGN
+AFTER_SIGN, LOAD AC_PROD
+        STORE TEMP1
+        LOAD TEMP1
+        ADD TEMP1
+        STORE TEMP2
+        LOAD TEMP2
+        ADD TEMP2
+        STORE FOURAC
+        LOAD B2_PROD
+        SUBT FOURAC
+        STORE D
+        LOAD D
+        SKIPCOND 000
+        JUMP D_NOT_NEG
+        JUMP OUT0
+D_NOT_NEG, LOAD D
+        SKIPCOND 400
+        JUMP OUT2
+        JUMP OUT1
+OUT0,   LOAD ZERO
+        OUTPUT
+        JUMP AFTER_OUT
+OUT1,   LOAD ONE
+        OUTPUT
+        JUMP AFTER_OUT
+OUT2,   LOAD TWO
+        OUTPUT
+AFTER_OUT, LOAD T
+        SUBT ONE
+        STORE T
+        JUMP CASE
+FIN,    HALT
+
+
+A,      DEC 0
+B,      DEC 0
+C,      DEC 0
+TB,     DEC 0
+B2_PROD,	DEC 0
+B2_CNT, DEC 0
+TA,     DEC 0
+TC,     DEC 0
+AC_PROD,	DEC 0
+AC_CNT, DEC 0
+SIGNA,  DEC 0
+SIGNC,  DEC 0
+TEMP1,  DEC 0
+TEMP2,  DEC 0
+FOURAC, DEC 0
+D,      DEC 0
+T,      DEC 0
+ZERO,   DEC 0
+ONE,    DEC 1
+TWO,    DEC 2
