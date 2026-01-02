@@ -6,6 +6,5 @@ bin/
 out/
 target/
 Recursos/
-Maquinas/Slackware/
 *.log
 *.tmp
