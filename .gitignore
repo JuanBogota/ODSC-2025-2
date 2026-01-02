@@ -1,0 +1,11 @@
+# Ejecutables
+*.exe
+
+# Binarios y temporales
+bin/
+out/
+target/
+Recursos/
+Maquinas/Slackware/
+*.log
+*.tmp
